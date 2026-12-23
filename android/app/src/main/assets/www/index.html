@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html data-page-node-id="dguHa3LUJEfZOvlce9uyLn" lang="zh-CN">
+<head data-page-node-id="YHsYtgL6t4vCcXKICCQlPA">
+<script src="local-bridge.js"></script>
+<meta data-page-node-id="G2oZpKuX8JCmqBMDRNIBL9" charset="UTF-8">
+<meta data-page-node-id="yq4HYlMJozT9ZRP9d6TqSD" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<title data-page-node-id="z64Zr6TQi81EUKTed5WVzm" data-pnid-children="0Q4rqyJgqyl4k614sq99xY">小玉米的积分 · 星际银行</title>
+<style data-page-node-id="9ruwxFFdOETKCh2LfSNFkt" data-pnid-children="N1uLcIagWRe0jm7n2NvDCQ">
+  :root{
+    --safe-top:0px; --safe-bottom:0px; --safe-left:0px; --safe-right:0px;
+    --scrim-bg:rgba(9,11,34,.72);
+    --bg:#0a0c26; --card:#1c2044; --ink:#eef0ff; --sub:#a8aed0; --line:rgba(255,255,255,.12);
+    --space1:#16193b; --space2:#282463; --space3:#3d2b7a;
+    --gold:#ffbe3b; --gold2:#ff8f1f; --gain:#34d399; --gain-bg:rgba(52,211,153,.16);
+    --use:#fb7185; --use-bg:rgba(251,113,133,.16); --accent:#818cf8;
+    --shadow:0 8px 28px rgba(0,0,0,.3); --r:20px;
+    --sky-base:#0a0c26; --sky-grad:linear-gradient(170deg,#090b22 0%,#161238 46%,#0a0c26 100%);
+    --sky-nebula1:rgba(99,102,241,.32); --sky-nebula2:rgba(192,132,252,.24); --sky-nebula3:rgba(56,189,248,.18);
+    --card-border:rgba(255,255,255,.08); --row-active:rgba(255,255,255,.06);
+    --pill-bg:rgba(255,255,255,.07); --pill-active:rgba(255,255,255,.16); --pill-active-ink:#fff;
+    --field-bg:rgba(255,255,255,.06); --field-focus:rgba(255,255,255,.1);
+    --more-border:rgba(255,255,255,.18); --more-bg:rgba(255,255,255,.05);
+    --foot-bg:rgba(255,255,255,.06); --sheet-bg:#1c2044; --sheet-bar:rgba(255,255,255,.2);
+    --close-bg:rgba(255,255,255,.1); --close-ink:var(--ink);
+    --mode-bg:rgba(255,255,255,.05); --manage-bg:rgba(255,255,255,.04);
+    --chip-bg:rgba(255,255,255,.06); --date-sel-bg:rgba(129,140,248,.22); --date-sel-ink:#a5b4fc;
+    --act-edit-bg:rgba(129,140,248,.18); --act-edit-ink:#a5b4fc;
+    --rank-bg:rgba(255,190,59,.16); --rank-ink:#ffd166;
+    --gain-deep:#34d399; --use-deep:#fb7185; --tab-ink:#fff;
+    --topbar-ink:#fff; --topbar-shadow:0 2px 10px rgba(0,0,0,.35);
+    --slogan-ink:rgba(255,255,255,.72); --slogan-shadow:0 1px 6px rgba(0,0,0,.3);
+    --err-bg:rgba(244,63,94,.16); --err-ink:#fda4af;
+  }
+  [data-theme="light"]{
+    --scrim-bg:rgba(238,242,252,.78);
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1e2235; --sub:#7a8199; --line:#eceff6;
+    --gold:#ffbe3b; --gold2:#ff8f1f; --gain:#10b981; --gain-bg:#ecfdf5;
+    --use:#f43f5e; --use-bg:#fff1f2; --accent:#6366f1;
+    --shadow:0 6px 24px rgba(22,25,59,.06);
+    --sky-base:#f4f6fb; --sky-grad:linear-gradient(170deg,#eef2fc 0%,#e8ecfa 50%,#f4f6fb 100%);
+    --sky-nebula1:rgba(99,102,241,.14); --sky-nebula2:rgba(192,132,252,.10); --sky-nebula3:rgba(56,189,248,.10);
+    --card-border:rgba(22,25,59,.06); --row-active:#f8f9fc;
+    --pill-bg:#f1f3f9; --pill-active:#ffffff; --pill-active-ink:#1e2235;
+    --field-bg:#fafbfe; --field-focus:#ffffff;
+    --more-border:#d8deec; --more-bg:#fafbfe;
+    --foot-bg:#ffffff; --sheet-bg:#ffffff; --sheet-bar:#dde2ee;
+    --close-bg:#f1f3f9; --close-ink:#7a8199;
+    --mode-bg:#fafbfe; --manage-bg:#fafbfe;
+    --chip-bg:#ffffff; --date-sel-bg:#eef2ff; --date-sel-ink:#6366f1;
+    --act-edit-bg:#eef2ff; --act-edit-ink:#6366f1;
+    --rank-bg:#fff3e0; --rank-ink:#ff8f1f;
+    --gain-deep:#059669; --use-deep:#e11d48; --tab-ink:#1e2235;
+    --topbar-ink:#1e2235; --topbar-shadow:none;
+    --slogan-ink:#7a8199; --slogan-shadow:none;
+    --err-bg:#fff1f1; --err-ink:#c0392b;
+  }
+  html,body{transition:background-color .3s ease,color .3s ease;}
+  .card,.sheet,.chip,.field input,.field select,.mode-tab,.more-btn,.foot-link,.stat-tabs,.filter-pills,.date-quick button{transition:background-color .3s ease,color .3s ease,border-color .3s ease;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  img{max-width:100%;height:auto;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+    background:var(--bg);color:var(--ink);min-height:100vh;padding:var(--safe-top,0px) calc(14px + var(--safe-right,0px)) calc(96px + var(--safe-bottom,0px)) calc(14px + var(--safe-left,0px));-webkit-font-smoothing:antialiased;}
+  /* 滚动时在状态栏区域淡入毛玻璃遮罩，静止在顶部时完全透明、无缝融合 */
+  .safe-top-scrim{position:fixed;top:0;left:0;right:0;height:var(--safe-top,0px);z-index:55;pointer-events:none;background:var(--scrim-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .22s ease;}
+  .safe-top-scrim.scrolled{opacity:1;}
+  /* ===== 宇宙星空背景（固定，不随滚动） ===== */
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(1.6px 1.6px at 9% 14%, rgba(255,255,255,.95), transparent),
+      radial-gradient(1px 1px at 21% 31%, rgba(255,255,255,.7), transparent),
+      radial-gradient(2px 2px at 34% 9%, rgba(255,222,150,.9), transparent),
+      radial-gradient(1.2px 1.2px at 47% 22%, rgba(255,255,255,.8), transparent),
+      radial-gradient(1px 1px at 62% 13%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1.8px 1.8px at 78% 28%, rgba(255,255,255,.95), transparent),
+      radial-gradient(1.3px 1.3px at 91% 11%, rgba(255,222,150,.85), transparent),
+      radial-gradient(1px 1px at 14% 48%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1.6px 1.6px at 29% 63%, rgba(255,255,255,.85), transparent),
+      radial-gradient(1px 1px at 41% 41%, rgba(255,255,255,.5), transparent),
+      radial-gradient(2px 2px at 55% 57%, rgba(255,222,150,.8), transparent),
+      radial-gradient(1.2px 1.2px at 68% 44%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1px 1px at 83% 61%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1.5px 1.5px at 95% 52%, rgba(255,255,255,.85), transparent),
+      radial-gradient(1px 1px at 6% 76%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1.7px 1.7px at 19% 88%, rgba(255,222,150,.8), transparent),
+      radial-gradient(1.2px 1.2px at 33% 72%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1px 1px at 49% 94%, rgba(255,255,255,.55), transparent),
+      radial-gradient(1.6px 1.6px at 64% 81%, rgba(255,255,255,.9), transparent),
+      radial-gradient(1.1px 1.1px at 79% 92%, rgba(255,222,150,.75), transparent),
+      radial-gradient(1.4px 1.4px at 90% 74%, rgba(255,255,255,.8), transparent),
+      radial-gradient(1px 1px at 72% 67%, rgba(255,255,255,.5), transparent),
+      radial-gradient(ellipse 60% 38% at 10% 4%, var(--sky-nebula1), transparent 70%),
+      radial-gradient(ellipse 52% 40% at 94% 16%, var(--sky-nebula2), transparent 70%),
+      radial-gradient(ellipse 90% 48% at 50% 106%, var(--sky-nebula3), transparent 72%),
+      var(--sky-grad);}
+  /* 闪烁的亮星 + 偶尔划过的流星 */
+  body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      radial-gradient(2px 2px at 16% 24%, #fff, transparent),
+      radial-gradient(2.4px 2.4px at 73% 18%, #ffe9a8, transparent),
+      radial-gradient(2px 2px at 44% 66%, #fff, transparent),
+      radial-gradient(2.2px 2.2px at 88% 78%, #fff, transparent),
+      radial-gradient(1.8px 1.8px at 30% 90%, #ffe9a8, transparent),
+      radial-gradient(2px 2px at 60% 40%, #fff, transparent);
+    animation:starTwinkle 4.5s ease-in-out infinite alternate;}
+  @keyframes starTwinkle{from{opacity:.2;}to{opacity:.9;}}
+  button,input,select{font-family:inherit;}
+  .num{font-variant-numeric:tabular-nums;}
+  .wrap{max-width:480px;margin:0 auto;position:relative;z-index:1;}
+  .wrap::before{content:"";position:fixed;top:-160px;left:80%;width:2px;height:150px;z-index:0;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(255,255,255,.9));border-radius:2px;
+    opacity:0;animation:meteor 9s ease-in infinite;}
+  @keyframes meteor{0%{transform:translateY(0) rotate(16deg);opacity:0;}5%{opacity:.85;}22%{transform:translateY(125vh) rotate(16deg);opacity:0;}100%{opacity:0;}}
+
+  /* 顶部紧凑栏 */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px 12px;}
+  .brand{display:flex;align-items:center;gap:8px;min-width:0;}
+  .brand-dot{width:30px;height:30px;border-radius:10px;flex-shrink:0;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(255,143,31,.28);}
+  .brand h1{margin:0;font-size:18px;font-weight:800;letter-spacing:.2px;white-space:nowrap;color:var(--topbar-ink);text-shadow:var(--topbar-shadow);}
+  .top-actions{display:flex;gap:8px;}
+  .icon-btn{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;}
+  .icon-btn:active{transform:scale(.94);}
+  .slogan{font-size:12px;color:var(--slogan-ink);text-align:center;margin:-4px 0 12px;padding:0 6px;text-shadow:var(--slogan-shadow);}
+
+  .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:14px;border:1px solid var(--card-border);}
+  .err{background:var(--err-bg);color:var(--err-ink);border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:14px;}
+
+  /* 深空 Hero 主卡 */
+  .hero{background:radial-gradient(circle at 82% 18%, rgba(255,190,59,.22), transparent 36%),radial-gradient(circle at 18% 85%, rgba(99,102,241,.28), transparent 42%),linear-gradient(145deg,var(--space1),var(--space2) 55%,var(--space3));color:#fff;border:none;padding:18px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(28,26,76,.26);}
+  .hero-stars{position:absolute;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1.5px 1.5px at 14% 22%, #fff, transparent),radial-gradient(1px 1px at 34% 14%, #ffd166, transparent),radial-gradient(1.5px 1.5px at 58% 26%, #fff, transparent),radial-gradient(1px 1px at 74% 12%, #fff, transparent),radial-gradient(1.5px 1.5px at 90% 44%, #ffd166, transparent),radial-gradient(1px 1px at 42% 62%, #fff, transparent);}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:2;}
+  .hero-left{min-width:0;}
+  .hero-label{font-size:12px;color:rgba(255,255,255,.72);font-weight:600;display:flex;align-items:center;gap:6px;}
+  .hero-num{font-size:52px;font-weight:900;line-height:1.05;margin:4px 0 8px;letter-spacing:-1px;background:linear-gradient(180deg,#fff 20%,#ffe49e 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .lv-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 10px 4px 6px;font-size:12px;font-weight:700;color:#ffe7a8;cursor:pointer;backdrop-filter:blur(6px);transition:.15s;}
+  .lv-pill:active{transform:scale(.96);}
+  .lv-pill img{width:18px;height:18px;object-fit:contain;}
+  .hero-art{display:flex;align-items:center;gap:2px;flex-shrink:0;}
+  .astro-img{width:88px;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));animation:floatY 3.2s ease-in-out infinite;}
+  @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+  .planet-btn{width:64px;height:64px;border-radius:50%;border:none;background:transparent;padding:0;cursor:pointer;position:relative;flex-shrink:0;}
+  .planet-btn img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 14px var(--glow,#4aa8d8));transition:transform .2s;}
+  .planet-btn:active img{transform:scale(.93);}
+  .evo-box{position:relative;z-index:2;margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:10px 12px;}
+  .evo-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:7px;gap:8px;}
+  .evo-row .e-left{color:rgba(255,255,255,.88);font-weight:600;}
+  .evo-row .e-right{color:#ffd678;font-weight:700;text-align:right;}
+  .pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;}
+  .pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd166,#ff8f1f);transition:width .4s ease;}
+  .evo-ends{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.58);margin-top:5px;}
+  .hero-foot{position:relative;z-index:2;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);}
+  .seg{display:inline-flex;background:rgba(0,0,0,.22);border-radius:10px;padding:3px;margin-bottom:10px;}
+  .seg button{border:none;background:transparent;color:rgba(255,255,255,.7);font-size:12px;font-weight:700;padding:4px 12px;border-radius:8px;cursor:pointer;transition:.15s;}
+  .seg button.active{background:rgba(255,255,255,.18);color:#fff;}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .metric{background:rgba(255,255,255,.07);border-radius:12px;padding:9px 6px;text-align:center;}
+  .metric .mv{font-size:18px;font-weight:800;line-height:1.2;}
+  .metric .mv.g{color:#5eead4;} .metric .mv.u{color:#fda4af;}
+  .metric .mk{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px;}
+
+  /* 宇宙图鉴 */
+  .atlas-card{background:linear-gradient(165deg,#1b1c3e,#252157);color:#fff;border:none;}
+  .atlas-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+  .atlas-head h2{margin:0;font-size:15px;font-weight:800;}
+  .atlas-tabs{display:flex;gap:4px;background:rgba(255,255,255,.1);padding:3px;border-radius:10px;}
+  .atlas-tabs button{border:none;background:transparent;color:rgba(255,255,255,.7);font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;cursor:pointer;}
+  .atlas-tabs button.active{background:rgba(255,255,255,.22);color:#fff;}
+  .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .medal{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:9px 4px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:84px;transition:.15s;}
+  .medal.on{background:rgba(255,209,102,.15);border-color:rgba(255,209,102,.48);cursor:pointer;}
+  .medal.on:active{transform:scale(.95);}
+  .medal.cur{box-shadow:0 0 0 1.5px var(--gold), 0 4px 14px rgba(255,190,59,.26);}
+  .medal .mi{width:30px;height:30px;display:flex;align-items:center;justify-content:center;position:relative;}
+  .medal .mi img{width:28px;height:28px;object-fit:contain;}
+  .medal:not(.on) .mi img{filter:grayscale(1) brightness(.45);opacity:.55;}
+  .medal .lock-dot{position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;background:#2a2858;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:8px;}
+  .medal .mn{font-size:11px;font-weight:700;margin-top:4px;color:rgba(255,255,255,.95);}
+  .medal:not(.on) .mn{color:rgba(255,255,255,.55);}
+  .medal .md{font-size:10px;color:rgba(255,255,255,.55);margin-top:1px;}
+  .medal.on .md{color:#ffd678;}
+  .atlas-toggle{width:100%;margin-top:10px;border:none;background:rgba(255,255,255,.09);color:rgba(255,255,255,.85);border-radius:11px;padding:8px;font-size:12px;font-weight:700;cursor:pointer;}
+
+  /* 数据统计：趋势 + 项目榜 */
+  .stat-tabs{display:flex;gap:6px;background:var(--pill-bg);padding:3px;border-radius:10px;margin-bottom:12px;}
+  .stat-tabs button{flex:1;border:none;background:transparent;color:var(--sub);font-size:12px;font-weight:700;padding:6px;border-radius:8px;cursor:pointer;transition:.15s;}
+  .stat-tabs button.active{background:var(--pill-active);color:var(--pill-active-ink);}
+  .trend-legend{display:flex;gap:16px;font-size:12px;color:var(--sub);margin:0 0 10px;}
+  .trend-legend .lg.gain{color:var(--gain-deep);} .trend-legend .lg.use{color:var(--use-deep);}
+  .trend-chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:18px;}
+  .tr-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;min-width:0;}
+  .tr-bars{width:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--line);position:relative;}
+  .tr-bar{width:12px;max-width:42%;border-radius:4px 4px 0 0;min-height:2px;position:relative;}
+  .tr-bar.gain{background:linear-gradient(180deg,#34d399,#059669);}
+  .tr-bar.use{background:linear-gradient(180deg,#fb7185,#e11d48);}
+  .tr-val{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;line-height:1;white-space:nowrap;}
+  .tr-val.gain{color:var(--gain-deep);} .tr-val.use{color:var(--use-deep);}
+  .tr-lab{font-size:10px;color:var(--sub);margin-top:6px;white-space:nowrap;}
+  .tr-empty{font-size:12px;color:var(--sub);text-align:center;padding:24px 0;}
+  .itemstat-sub{font-size:13px;font-weight:800;margin:14px 0 8px;}
+  .itemstat-sub:first-child{margin-top:2px;}
+  .itemstat-sub.gain{color:var(--gain-deep);} .itemstat-sub.use{color:var(--use-deep);}
+  .is-row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px dashed var(--line);}
+  .is-rank{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:var(--rank-bg);color:var(--rank-ink);}
+  .is-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;}
+  .is-count{font-size:11px;color:var(--sub);white-space:nowrap;margin-left:6px;}
+  .is-val{font-size:15px;font-weight:800;white-space:nowrap;}
+  .is-val.gain{color:var(--gain-deep);} .is-val.use{color:var(--use-deep);}
+  .is-empty{font-size:12px;color:var(--sub);padding:8px 0;}
+
+  /* 明细：按天分组 + 筛选 + 点击展开操作 */
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+  .sec-title{margin:0;font-size:16px;font-weight:800;display:flex;align-items:center;gap:7px;}
+  .filter-pills{display:flex;gap:4px;background:var(--pill-bg);padding:3px;border-radius:10px;}
+  .filter-pills button{border:none;background:transparent;color:var(--sub);font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;cursor:pointer;transition:.15s;}
+  .filter-pills button.active{background:var(--pill-active);color:var(--pill-active-ink);}
+  .day-group{margin-bottom:10px;}
+  .day-group:last-child{margin-bottom:0;}
+  .day-hd{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--sub);padding:6px 4px 4px;}
+  .row-wrap{border-bottom:1px solid var(--line);}
+  .row-wrap:last-child{border-bottom:none;}
+  .row{display:flex;align-items:center;gap:11px;padding:11px 4px;cursor:pointer;border-radius:12px;transition:background .15s;}
+  .row:active{background:var(--row-active);}
+  .ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .ico.gain{background:var(--gain-bg);color:var(--gain);} .ico.use{background:var(--use-bg);color:var(--use);}
+  .rmeta{flex:1;min-width:0;}
+  .rmeta .t{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .rmeta .d{font-size:12px;color:var(--sub);margin-top:2px;display:flex;align-items:center;gap:6px;}
+  .delta{font-size:17px;font-weight:800;white-space:nowrap;}
+  .delta.gain{color:var(--gain);} .delta.use{color:var(--use);}
+  .row-actions{display:none;justify-content:flex-end;gap:8px;padding:0 4px 10px;}
+  .row-wrap.expanded .row-actions{display:flex;}
+  .act-chip{border:none;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+  .act-edit{background:var(--act-edit-bg);color:var(--act-edit-ink);} .act-del{background:var(--use-bg);color:var(--use);}
+  .more-btn{width:100%;margin-top:10px;border:1px dashed var(--more-border);background:var(--more-bg);color:var(--sub);border-radius:12px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;}
+  .loading{text-align:center;color:var(--sub);padding:26px;font-size:14px;}
+
+  .foot-tools{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0 10px;font-size:12px;color:var(--sub);}
+  .foot-link{border:1px solid var(--line);background:var(--foot-bg);color:var(--sub);font-size:12px;font-weight:600;border-radius:9px;padding:6px 10px;cursor:pointer;}
+
+  /* 悬浮记一笔 */
+  .fab{position:fixed;right:max(16px, calc(50% - 224px));bottom:calc(22px + var(--safe-bottom,0px));z-index:60;border:none;border-radius:99px;padding:13px 20px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:7px;box-shadow:0 10px 26px rgba(255,143,31,.42);transition:.18s;}
+  .fab:active{transform:scale(.94);}
+
+  /* 遮罩 / 抽屉 / 弹窗 */
+  .mask{position:fixed;inset:0;z-index:100;background:rgba(15,18,40,.56);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;}
+  .mask.open{display:flex;}
+  .mask.modal-center{align-items:center;padding:18px;}
+  .sheet{width:100%;max-width:480px;background:var(--sheet-bg);border-radius:24px 24px 0 0;padding:16px 18px calc(26px + var(--safe-bottom,0px));max-height:92vh;overflow-y:auto;animation:slideUp .24s cubic-bezier(.2,.8,.3,1);}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:.4;}to{transform:translateY(0);opacity:1;}}
+  .sheet-bar{width:36px;height:4px;border-radius:99px;background:var(--sheet-bar);margin:0 auto 12px;}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .sheet-head h3{margin:0;font-size:17px;font-weight:800;}
+  .close-x{width:30px;height:30px;border-radius:50%;border:none;background:var(--close-bg);color:var(--close-ink);font-size:15px;cursor:pointer;}
+  .mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+  .mode-tab{border:1.5px solid var(--line);background:var(--mode-bg);color:var(--sub);border-radius:14px;padding:11px 8px;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:.15s;}
+  .mode-tab.active.gain{border-color:var(--gain);background:var(--gain-bg);color:#34d399;}
+  .mode-tab.active.use{border-color:var(--use);background:var(--use-bg);color:#fb7185;}
+  .field{margin-bottom:13px;}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px;}
+  .field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;color:var(--ink);background:var(--field-bg);outline:none;transition:.15s;color-scheme:dark;}
+  .field input:focus,.field select:focus{border-color:var(--accent);background:var(--field-focus);}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+  .chip{border:1.5px solid var(--line);background:var(--chip-bg);color:var(--ink);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s;}
+  .chip .cp{font-size:11px;padding:1px 6px;border-radius:99px;}
+  .chip.gain .cp{background:var(--gain-bg);color:#34d399;} .chip.use .cp{background:var(--use-bg);color:#fb7185;}
+  .chip.sel{border-color:var(--gold);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2b1c00;} .chip.sel .cp{background:rgba(0,0,0,.14);color:#fff;}
+  .date-quick{display:flex;gap:7px;align-items:center;}
+  .date-quick button{border:1.5px solid var(--line);background:var(--chip-bg);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+  .date-quick button.sel{border-color:var(--accent);background:var(--date-sel-bg);color:var(--date-sel-ink);}
+  .date-quick input{flex:1;min-width:0;padding:8px 10px;font-size:13px;}
+  .submit-btn{width:100%;border:none;border-radius:14px;padding:14px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;margin-top:4px;transition:.15s;}
+  .submit-btn.gain{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 8px 18px rgba(16,185,129,.28);}
+  .submit-btn.use{background:linear-gradient(135deg,#fb7185,#e11d48);box-shadow:0 8px 18px rgba(244,63,94,.28);}
+  .submit-btn:disabled{opacity:.55;cursor:not-allowed;}
+  .preset-tools{margin-top:6px;text-align:center;}
+  .preset-manage{border:none;background:transparent;color:var(--sub);font-size:12px;cursor:pointer;padding:4px 8px;border-radius:10px;text-decoration:underline;}
+  .manage-panel{background:var(--manage-bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;}
+  .manage-title{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:8px;}
+  .manage-add{display:flex;gap:6px;flex-wrap:wrap;}
+  .manage-add input{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:var(--field-bg);color:var(--ink);outline:none;}
+  .manage-add #customName{flex:1;min-width:120px;} .manage-add #customPoints{width:74px;}
+  .manage-add button{border:none;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-weight:700;font-size:14px;padding:9px 14px;cursor:pointer;}
+  .manage-list{margin-top:10px;}
+  .manage-item{display:flex;align-items:center;gap:8px;padding:7px 2px;border-top:1px dashed var(--line);font-size:14px;}
+  .manage-item .mname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .manage-item .mpts{color:var(--sub);font-size:12px;white-space:nowrap;}
+  .manage-item .mdel{border:none;background:var(--use-bg);color:var(--use);border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;}
+  .manage-empty{font-size:12px;color:var(--sub);padding:6px 0;}
+
+  /* 星球知识卡 / 升级弹窗 */
+  .star-modal{width:min(340px,92vw);border-radius:22px;padding:22px 20px;position:relative;text-align:center;background:linear-gradient(160deg,#262158,#14112e);color:#fff;border:1px solid rgba(255,209,102,.38);box-shadow:0 20px 54px rgba(0,0,0,.55);animation:popIn .26s cubic-bezier(.2,.9,.3,1.15);}
+  @keyframes popIn{from{transform:scale(.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .star-modal .promo{display:none;font-size:12px;font-weight:800;color:#1e2235;background:linear-gradient(90deg,#ffd166,#ff9f1c);padding:4px 12px;border-radius:99px;margin-bottom:10px;}
+  .star-modal.levelup .promo{display:inline-block;}
+  .star-modal img{width:92px;height:92px;object-fit:contain;margin:2px auto 8px;display:block;filter:drop-shadow(0 0 18px rgba(255,209,102,.5));}
+  .star-modal .sn{font-size:24px;font-weight:900;}
+  .star-modal .st{display:inline-block;margin-top:6px;font-size:12px;color:#ffe0a0;background:rgba(255,209,102,.15);border:1px solid rgba(255,209,102,.3);border-radius:99px;padding:3px 11px;}
+  .star-modal .srows{margin-top:14px;text-align:left;}
+  .star-modal .srow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:13px;gap:10px;}
+  .star-modal .srow span:first-child{color:#a9a4cc;} .star-modal .srow span:last-child{font-weight:700;text-align:right;}
+  .star-modal .sfun{margin-top:12px;font-size:12px;line-height:1.6;color:#d6d1f0;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;text-align:left;}
+  .star-modal .close-x{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.12);color:#fff;}
+
+  /* 动效与 Toast */
+  .toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-bottom,0px));transform:translateX(-50%) translateY(14px);background:rgba(22,25,59,.94);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:150;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .particle{position:fixed;top:-30px;z-index:160;pointer-events:none;animation:fall var(--dur,2s) linear forwards;}
+  @keyframes fall{0%{transform:translateY(-10px) rotate(0deg);opacity:1;}100%{transform:translateY(105vh) rotate(520deg);opacity:0;}}
+  .score-fly{position:fixed;left:50%;top:40%;z-index:170;pointer-events:none;font-size:64px;font-weight:900;opacity:0;text-shadow:0 8px 24px rgba(0,0,0,.25);animation:scoreFly 1.2s cubic-bezier(.2,.8,.3,1) forwards;}
+  .score-fly.gain{color:#ffd166;} .score-fly.use{color:#fb7185;}
+  @keyframes scoreFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.4);}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15);}60%{opacity:1;transform:translate(-50%,-65%) scale(1);}100%{opacity:0;transform:translate(-50%,-115%) scale(.88);}}
+  @media(max-width:400px){.astro-img{width:72px;}.planet-btn{width:54px;height:54px;}.hero-num{font-size:44px;}}
+</style>
+</head>
+<body data-page-node-id="GS100SS3ApGgx367uOzZXB">
+<div class="safe-top-scrim" id="safeTopScrim" aria-hidden="true"></div>
+<div data-page-node-id="Oxu1uWGxrIvJW1OZvGjj1Z" class="wrap">
+  <header data-page-node-id="LDgpQUeptaDIcX9riTD5ww" class="topbar">
+    <div data-page-node-id="reI1whQlGbVxdiwfwGXIX6" class="brand">
+      <div data-page-node-id="4QwokWkWGnvIxAb9u80Vbp" aria-hidden="true" class="brand-dot"><svg data-page-node-id="bD0xblBODkjakwDUHEp9Gm" fill="#fff" height="17" viewBox="0 0 24 24" width="17"><path data-page-node-id="MNJeJHwHPKQA0Q6WRnoLKV" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg></div>
+      <h1 data-page-node-id="P51hOwXVfAMraBXcPZh1yO"><!--pnid:kWvvutMYTJoIVWkGm9I6n7-->小玉米的积分</h1>
+    </div>
+    <div data-page-node-id="D67IpJCo2fIuKL5hzYtUqm" class="top-actions">
+      <button data-page-node-id="deK75FLgwcmNL8RlsZbJJ6" aria-label="切换深浅主题" class="icon-btn theme-btn" id="themeBtn" title="切换深浅主题" type="button"><svg data-page-node-id="QPrBkzjki6AKbz7UVNXXvE" fill="none" height="18" id="themeIcon" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><path data-page-node-id="yaPnZL5lub276gF6N6ZBgj" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </header>
+  <div data-page-node-id="f1J4uF1Xtkd8BEpw0kNogz" class="slogan" id="slogan"><!--pnid:badi6amkBx4yn2mc4K1aa5-->每一份努力都算数，攒起来就是一片星空</div>
+  <div data-page-node-id="XbWkeiGeLH1TRiqtxhMQ0x" id="errBox"></div>
+
+  <!--pnid:Lxz3Sxfr4fXVomBZmAYsbw--><!-- 深空 Hero 主卡 -->
+  <section data-page-node-id="rOW4oCwTFSOeI3fGBwDWNJ" class="card hero">
+    <div data-page-node-id="fXGWuWqQmfIMi1Z2gmE2Hl" class="hero-stars"></div>
+    <div data-page-node-id="fK5joV98JSMDZGSDugOYZU" class="hero-top">
+      <div data-page-node-id="APSjYlzUleulwCPwS3tj9f" class="hero-left">
+        <div data-page-node-id="1kUn0QoXISSpuJFAAJs258" class="hero-label"><!--pnid:D0YPeZysQO2xGIArRWjGh8-->当前可用积分</div>
+        <div data-page-node-id="SAUXd9WcFhSEpq08AmYAY3" class="hero-num num" data-sp-bindable="database" data-sp-database-id="31wBhRyyaBpk6OfqrGcvbG" id="balance"><!--pnid:bkGK7bqTXMlKXDDUlzOTG1-->0</div>
+        <button data-page-node-id="nOFACSZ7QoKbIFj6Vkq6ys" class="lv-pill" id="lvPill" type="button"><img data-page-node-id="X24P8MTfqbfBIzimNoesLj" alt id="lvPillImg"><span data-page-node-id="1RZI3gAwkdji0WLOsctgxh" id="lvPillTxt"><!--pnid:yzKUMsFsVngbgZjmW8IIgZ-->Lv.1 月球</span><span data-page-node-id="Bej3vAgJEmHFiJtyOmZXQU" style="opacity:.7"><!--pnid:1Eshv9zMBnpH2hynpmtWdc-->›</span></button>
+      </div>
+      <div data-page-node-id="LjUWhr58q7CtPRuNMTuGnE" class="hero-art">
+        <img data-page-node-id="7KNxCjdH47f9YYeGl6Upxy" alt="宇航员骑火箭" class="astro-img" src="assets/3zYNyqPoqbib1VsQdimBq9.png">
+        <button data-page-node-id="CuU2v3fVjipjf4tkhTDcJi" class="planet-btn" id="heroPlanetBtn" title="查看当前星球档案" type="button"><img data-page-node-id="8oIE00iwbY8Ju1YV0x0YVU" alt="当前星球" id="heroPlanetImg"></button>
+      </div>
+    </div>
+    <div data-page-node-id="9pTeEfiGcRLVKozoQUHlX2" class="evo-box">
+      <div data-page-node-id="ZaJSV2mNEh934SwMYAnohL" class="evo-row"><span data-page-node-id="KvOJ08KyF3qiZuY8ypC4CG" class="e-left" id="evoLabel"><!--pnid:dHgTkycYlvCbp5TOeAsQW6-->星际进化 · 第 1 / 22 级</span><span data-page-node-id="VaqWDYPkJcQDSBPAN4teFV" class="e-right num" id="evoRemain"><!--pnid:Id5V4Add0dPgF30vrZpu5x-->距离下一级还差 0 分</span></div>
+      <div data-page-node-id="wVPrGhoEnNxAbhqDhLMPXv" class="pbar"><i data-page-node-id="oFoP6qMwdLtjEVM1FuMY2V" id="evoBar" style="width:0%"></i></div>
+      <div data-page-node-id="k3K4c7Ehx7NjeD46ddx6OV" class="evo-ends num"><span data-page-node-id="ttpO6AwZzGL2JAUcJE08Hh" id="evoStart"><!--pnid:khwVl4tLuD3uY66fPwrSat-->月球 0</span><span data-page-node-id="uS2QITyNcMxabzpM0E41t3" id="evoEnd"><!--pnid:cboS3suXFAp2fVBgc6XIyg-->水星 40</span></div>
+    </div>
+    <div data-page-node-id="pnGyDRySQdNXnNuWXkE4VH" class="hero-foot">
+      <div data-page-node-id="F8m01NJLwCnykAwGwxcGAH" class="seg" id="periodSeg">
+        <button data-page-node-id="1wxmEXN6UeGGVuI3CuhV39" class="active" data-p="week" type="button"><!--pnid:e1JyIPQrsQJg7AhP6HC4gL-->本周</button>
+        <button data-page-node-id="v77HcCwTzwpQ5pzOv5iM3R" data-p="month" type="button"><!--pnid:zwsT4qCG4kmt5LoLvkNUkv-->本月</button>
+        <button data-page-node-id="lijk6snKSTRnHKoc4F0Yh8" data-p="all" type="button"><!--pnid:3A0DxosT2FUgGyuEVcqxHy-->累计</button>
+      </div>
+      <div data-page-node-id="MvWRfaofHjYDVZ2XS1s6Ig" class="metrics num">
+        <div data-page-node-id="YGIrqydukBQeEauaBsdnv9" class="metric"><div data-page-node-id="UIyXxQrejUqf537J5BwQg5" class="mv g" id="mGain"><!--pnid:ciAEoo2Q40CW01ryLJUfFc-->+0</div><div data-page-node-id="elrJG2dBEvu8FSu8b1xfdt" class="mk"><!--pnid:e3i1eV4pgVyYrCACuea8Lx-->获得积分</div></div>
+        <div data-page-node-id="J4QgzG4kW3efWzEBNBC2yj" class="metric"><div data-page-node-id="lBIWgawO1f6AVXKNd7lTXH" class="mv u" id="mUse"><!--pnid:nGP6FKKdlbFIrxfYLkShc7-->-0</div><div data-page-node-id="Hrjj2N3QGrKGQJPDpCQTFV" class="mk"><!--pnid:gAb6GJRSoNPx9NsigL23w6-->兑换消耗</div></div>
+        <div data-page-node-id="LehVFoWDqQZZQmkAzfPDaN" class="metric"><div data-page-node-id="2zTk9NVkB690WriO4fohaG" class="mv" id="mNet"><!--pnid:JSLpgPQLNqvTP1FoYXLrlr-->0</div><div data-page-node-id="rBwCllxF2SbmXizqSpSugy" class="mk" id="mNetLabel"><!--pnid:Z2bofHTUvALzki9JSjPbqh-->净结余</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:eIbSRe758OciF85EmgAtpr--><!-- 宇宙图鉴（紧跟主积分卡下方） -->
+  <section data-page-node-id="SasHqGjqpTiOWn6SeVamhI" class="card atlas-card">
+    <div data-page-node-id="8DV1eTQb1mK2DqHT01w59r" class="atlas-head">
+      <h2 data-page-node-id="j8cygTaRqBOQbUsVkTyao6"><!--pnid:qKJJE5JfMhC1phRINJvTpT-->宇宙图鉴 <span data-page-node-id="O2kbisxX81Qv0zm17wz1oQ" id="atlasCount" style="font-size:12px; color:#ffd678; font-weight:700"></span></h2>
+      <div data-page-node-id="VY6pgwavR9gOLzXcAehfgt" class="atlas-tabs" id="atlasTabs">
+        <button data-page-node-id="nTlLgjPS9D3yXh5o8TXhMf" class="active" data-g="solar" type="button"><!--pnid:H0ly6B9PiI3xjU8rIie4R5-->太阳系 (10)</button>
+        <button data-page-node-id="JyjFfdSdLKb39YtA2vuxHR" data-g="stars" type="button"><!--pnid:0rcyPtfQVwsKFpgo7yucVY-->恒星系 (12)</button>
+      </div>
+    </div>
+    <div data-page-node-id="dFbDxxaTmeYa31xVASu0oU" class="badges" id="badgesBox"></div>
+    <button data-page-node-id="bvVasYQSdZQX5tNDoCHw29" class="atlas-toggle" id="atlasToggle" type="button"><!--pnid:STOM3d0lpL2lGTNAIDbWfC-->展开全部</button>
+  </section>
+
+  <!--pnid:vCd1YW1niITt9ygUdboMfd--><!-- 数据统计：趋势 + 项目榜 -->
+  <section data-page-node-id="iFlPvdRLlSIoIzYb3dklG5" class="card" id="statsCard">
+    <div data-page-node-id="o7jIWsHm5H8yGg7fcAXyPf" class="stat-tabs" id="statTabs">
+      <button data-page-node-id="J468Es0MsvUTsVcSlwVGuE" class="active" data-s="trend" type="button"><!--pnid:v3whTViOdoZmIS9z9GWQtZ-->📊 近8周趋势</button>
+      <button data-page-node-id="FpDeACeLmzHsw9FmbvWzk2" data-s="items" type="button"><!--pnid:3a7KmaCnT6Yj6EjGOPLOQj-->🏆 项目累计榜</button>
+    </div>
+    <div data-page-node-id="app7EL5i2Yt1M3l2gdPOKC" id="trendPane">
+      <div data-page-node-id="evE1X1j3SpHznjjLf1591N" class="trend-legend"><span data-page-node-id="dBTGqMdfD1r4OyG0yiR6Mb" class="lg gain"><!--pnid:5RtjLeMr3RDjJxOt1mtTAg-->■ 获得</span><span data-page-node-id="Mo4uzHrbhIy7GnmYpXlOEm" class="lg use"><!--pnid:OHFPkN9dzNQHZzVPMdcFGx-->■ 兑换</span></div>
+      <div data-page-node-id="KMvBkvexz0NPqQAPluefGW" class="trend-chart" id="trendChart"></div>
+    </div>
+    <div data-page-node-id="xWCXJoDwI1USFN4EMvkqYh" id="itemPane" style="display:none"><div data-page-node-id="fqUnyCT3VKmdjpoH0mCymr" class="itemstat" id="itemStatBox"></div></div>
+  </section>
+
+  <!--pnid:xkOP2jKKa20zBZkdzFohQh--><!-- 积分明细（最下面） -->
+  <section data-page-node-id="kKIJrx3wgH03ygIOvvt83P" class="card" id="detailCard">
+    <div data-page-node-id="zUn48JJeWMPKHeBArYBQXz" class="sec-head">
+      <h2 data-page-node-id="9HMDwE0mqhaw3t6r1XS8S2" class="sec-title"><!--pnid:p5BHo1ON6LMnQUhQpmhIKx-->📋 积分明细 <span data-page-node-id="xx6cI2g5WPcxCSK5QKiaSZ" id="listCnt" style="font-size:12px; color:var(--sub); font-weight:600"></span></h2>
+      <div data-page-node-id="VfyRUEGdfdUMa4aSp0Z891" class="filter-pills" id="filterPills">
+        <button data-page-node-id="gSUyWqH5cSWUhE0wnv5vEI" class="active" data-f="all" type="button"><!--pnid:G1sTyysDwnq9sOW1HCNdoL-->全部</button>
+        <button data-page-node-id="cHvuqRRegGXtXbD8zjyQ8M" data-f="gain" type="button"><!--pnid:36ZGSWrYn2KAVRIfRvekSr-->加分</button>
+        <button data-page-node-id="6LJgl3ROg2bOJv1XA22hjA" data-f="use" type="button"><!--pnid:yRf92fOULjKtgJ8C0PhvmO-->兑换</button>
+      </div>
+    </div>
+    <div data-page-node-id="rPk4vADP8h5YL2pU61iOt1" class="loading" id="loading"><!--pnid:MuNGMkUHI5jevfKDzdC0nV-->正在读取本地积分记录…</div>
+    <div data-page-node-id="BzYboLrKb5lObqP24QNQJG" id="listBox"></div>
+    <button data-page-node-id="skViPJiqwliZA26PugjVAX" class="more-btn" id="moreBtn" type="button" style="display:none"></button>
+  </section>
+
+  <div data-page-node-id="QoleVxRsFCDHLO6ld818qO" class="foot-tools">
+    <button data-page-node-id="NYiBzjL501UwmFlw3K2S3y" class="foot-link" id="exportBtn" type="button"><!--pnid:MNyvIQXTU4BhBAjPC19zwN-->💾 导出备份</button>
+    <button data-page-node-id="PB7uSTeF8uAbFKkFaxUvUU" class="foot-link" id="importBtn" type="button"><!--pnid:yM6vFhXBidsyXLDXIlJW1T-->📥 导入恢复</button>
+    <input data-page-node-id="RW2926gShIX6CCLDGlLrAb" accept=".csv,text/csv" id="importFile" type="file" style="display:none">
+  </div>
+</div>
+
+<button data-page-node-id="vAvAVFJTabgxeOIGRR1eRV" class="fab" id="fabBtn" type="button"><svg data-page-node-id="ui01Jo7dA9nXOljKvsv3ds" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="2.8" viewBox="0 0 24 24" width="18"><path data-page-node-id="UzjsEcpGn79a46AwOYVQsr" d="M12 5v14M5 12h14"/></svg><!--pnid:QfiVkOakyK1uxYanTF3p5n-->记一笔</button>
+
+<!--pnid:XkWKcfWdVTOOaTlTZXY4cf--><!-- 底部抽屉：记一笔 / 编辑 -->
+<div data-page-node-id="64vc8aX74DWFkftXd0tOLB" class="mask" id="formMask">
+  <div data-page-node-id="ojkFfKiv0HN0cx2Nz2lxoF" class="sheet">
+    <div data-page-node-id="4MbjzMry79tQas7fFvmi4L" class="sheet-bar"></div>
+    <div data-page-node-id="GxvxbeCaQftfDZoa9YTjOy" class="sheet-head"><h3 data-page-node-id="rFF8SAnjT1ENCMG8ZJVITD" id="sheetTitle"><!--pnid:OS3cAhGOTVr7NDzeCNzvr1-->记一笔积分</h3><button data-page-node-id="0vpiIi6q6t31Pr29y3EA4z" class="close-x" id="formClose" type="button"><!--pnid:FQzKoJVcRU0DuaorZN809P-->✕</button></div>
+    <div data-page-node-id="v3dRn0xkFByfpG3Ea1vIKo" class="mode-tabs">
+      <button data-page-node-id="jLhJSmAYZYidZuD0l9ytqP" class="mode-tab gain active" id="tabGain" type="button"><!--pnid:FyicFFzSgb7ehdYx5O2HXP-->＋ 记一次加分</button>
+      <button data-page-node-id="AYcM2CpcNBpR5mCvXvnOhD" class="mode-tab use" id="tabUse" type="button"><!--pnid:EraBPTlGnldFb9qYBwllVE-->🎁 记一次兑换</button>
+    </div>
+    <form data-page-node-id="iCmlXV5oeZvt0OwksyzA5L" id="fForm" novalidate>
+      <div data-page-node-id="uwEw2kAfKo54lMY6myzMfq" class="field">
+        <label data-page-node-id="t90nnWqE9Domxt9Use2PDn" for="matter" id="matterLabel"><!--pnid:LeuKYUxXGUiKe2e6Xwazsb-->做了什么好事？</label>
+        <input data-page-node-id="10nXsmvJSYBe1t8rmks9yF" autocomplete="off" id="matter" maxlength="40" placeholder="例如：8点前完成作业">
+        <div data-page-node-id="2OkR1fYo5GDvmaY3do0Drr" class="chips" id="presetChips"></div>
+        <div data-page-node-id="j8YEK3svB7fITgmDw0Zppc" class="preset-tools"><button data-page-node-id="jEoKk5hZDVYKi3VA5zNtzh" class="preset-manage" id="manageBtn" type="button"><!--pnid:OgFV6grV9Lnr3SOwpS602o-->⚙️ 管理常用项目（添加 / 删除 / 隐藏）</button></div>
+        <div data-page-node-id="75ISKhQy3LLsbol1xAekxS" class="manage-panel" id="managePanel" style="display:none">
+          <div data-page-node-id="tlpuruhObHNuJyNgfhKUWm" class="manage-title" id="manageTitle"><!--pnid:C7n3ED75mWW4TG4zluhh45-->管理「加分」快捷项</div>
+          <div data-page-node-id="kGGOjMdKzezW9ZVto5vURX" class="manage-add">
+            <input data-page-node-id="GAISjHndQaIkhqTIWaniZV" autocomplete="off" id="customName" maxlength="24" placeholder="项目名，如：练钢琴">
+            <input data-page-node-id="i5YBODnWFb49lHkQiigJvc" id="customPoints" inputmode="numeric" min="1" placeholder="分值" step="1" type="number">
+            <button data-page-node-id="9FNm9WN0A5iGno954WyueL" id="customAddBtn" type="button"><!--pnid:zPr44yiNB9Uil4plmTRKDq-->添加</button>
+          </div>
+          <div data-page-node-id="aBCCwRFVfQwuikQop5IfgH" class="manage-list" id="manageList"></div>
+        </div>
+      </div>
+      <div data-page-node-id="LiN5nuZLCaMaKwl0sXCbD5" class="field">
+        <label data-page-node-id="gOCMhCxXIEXRtVqU5JxdlF" for="points" id="pointsLabel"><!--pnid:lZyYpO5axeLWNjprVOgUUa-->加分分值</label>
+        <input data-page-node-id="vvPujUK9nAltmo1iWuAyWv" id="points" inputmode="numeric" min="1" placeholder="输入分值" step="1" type="number">
+        <div data-page-node-id="OW4bJcKuWPyTNTC7sxIaAm" class="chips" id="quickNums"></div>
+      </div>
+      <div data-page-node-id="O4HiENUbJSb74BH2KtU8yS" class="field">
+        <label data-page-node-id="9wWyxpQYjoUuRAjqEF9xX7"><!--pnid:wBzSFaC4eHjY2fTImoB8gE-->日期</label>
+        <div data-page-node-id="n7747JHzENSD4xCOwr7rTQ" class="date-quick">
+          <button data-page-node-id="X2KBZGe8vv0SP6zGSrsvmU" class="sel" id="btnToday" type="button"><!--pnid:ePHIXe5M4UsyDFRzZ5UPdQ-->今天</button>
+          <button data-page-node-id="KJWAlgyzdFRq7r17ddlgCb" id="btnYesterday" type="button"><!--pnid:e9r86oMr7Y9EW72FQKR9jr-->昨天</button>
+          <input data-page-node-id="EOBLwB4N9vLjOZjqaAiBNC" id="dateVal" type="date">
+        </div>
+      </div>
+      <button data-page-node-id="1E7mya5LpKd07fM0wCIJyc" class="submit-btn gain" id="submitBtn" type="submit"><!--pnid:CURCJnU5245pHvxweb48r7-->确认加分</button>
+    </form>
+  </div>
+</div>
+
+<!--pnid:MzJPfFMJGWfCpyuHgKL7AT--><!-- 星球知识卡 / 升级弹窗 -->
+<div data-page-node-id="Qhls2Dp8YIAQ1cEsOPFOxm" class="mask modal-center" id="starMask">
+  <div data-page-node-id="3zzaoLw3rN8brVdCMJ6ghv" class="star-modal" id="starModalCard">
+    <button data-page-node-id="YZEiCCPQBcRdjjYzvGhj5r" class="close-x" id="starClose" type="button"><!--pnid:DxewFaMABSVKav0SJiQU9F-->✕</button>
+    <div data-page-node-id="AKIYR2cp8YYrx2K1Utk4vV" class="promo" id="starPromo"><!--pnid:1GYiLQG598nSRU1M1apJ91-->🎉 恭喜进化解锁新星球</div>
+    <img data-page-node-id="HLxWRjA1iXpFPUeT3WJUj6" alt id="fcImg">
+    <div data-page-node-id="WAWg0AOTVbZX6O5LoXWY6v" class="sn" id="fcName"></div>
+    <div data-page-node-id="lAM7HoybYsa8aH3mapyI5H" class="st" id="fcType"></div>
+    <div data-page-node-id="kIkFgyFqKeXy4iCC6sOsge" class="srows" id="fbData"></div>
+    <div data-page-node-id="yHv2cg0fwGWpesfvUr2FJ6" class="sfun" id="fbFun"></div>
+  </div>
+</div>
+
+<div data-page-node-id="MvOAHDqh1MRXtecaF43smB" class="toast" id="toast"></div>
+
+<script data-page-node-id="7dF3Xxx12JnhQAsTyUg8cN" data-pnid-children="U4pe21aXQb7Ncf1p7Mg5Rc">
+(function(){
+  /* ===== Edge-to-Edge 安全区适配 ===== */
+  window.__applySafeArea = function(t, b, l, r){
+    var s = document.documentElement.style;
+    s.setProperty('--safe-top', Math.max(0, Number(t) || 0) + 'px');
+    s.setProperty('--safe-bottom', Math.max(0, Number(b) || 0) + 'px');
+    s.setProperty('--safe-left', Math.max(0, Number(l) || 0) + 'px');
+    s.setProperty('--safe-right', Math.max(0, Number(r) || 0) + 'px');
+  };
+  if (window.AndroidBridge && typeof window.AndroidBridge.getSafeAreaJson === 'function') {
+    try {
+      var _sa = JSON.parse(window.AndroidBridge.getSafeAreaJson() || '{}');
+      window.__applySafeArea(_sa.top, _sa.bottom, _sa.left, _sa.right);
+    } catch (e) {}
+  }
+  (function(){
+    var scrim = document.getElementById('safeTopScrim');
+    if (!scrim) return;
+    function syncScrim(){
+      if ((window.scrollY || window.pageYOffset || 0) > 12) scrim.classList.add('scrolled');
+      else scrim.classList.remove('scrolled');
+    }
+    window.addEventListener('scroll', syncScrim, { passive: true });
+    syncScrim();
+  })();
+
+  var smart = window.__SMART_PAGE__;
+  var db = smart && smart.database;
+  var DATABASE_ID = '31wBhRyyaBpk6OfqrGcvbG';
+  var CUSTOM_DB = 'ETrma91OSUmaet0yvdVEJg';
+  var DRAFT_KEY = 'points-bank-draft-v3';
+
+  var IMG = {
+    moon:'assets/tN6Tvm5W6zNOr7fINJBzUA.png',
+    mercury:'assets/D2xztiGsjsTMppZC8Q2Js4.png',
+    venus:'assets/ofJI5vcm0106f0x8ude9AE.png',
+    earth:'assets/4dcgHFoaXWTmCptvUaelDY.png',
+    mars:'assets/piyEKsTdUrGpnIqQgDK7Jr.png',
+    jupiter:'assets/S3csCY236CVyBU2Ok1Tr8K.png',
+    saturn:'assets/ob0M0SlKqpSHaJ346Rfc9N.png',
+    uranus:'assets/iE0siQAvJ79qT6huQkmpfb.png',
+    neptune:'assets/Ao73abASETc8It3tVuvu0w.png',
+    sun:'assets/1NQDKj9qi9gk9NyqHkWy83.png',
+    proxima:'assets/KVDHwnZp1D257cdwarDVZG.png',
+    alpha_cen:'assets/4kjo9ENAeAnPoXhmgPkVTm.png',
+    altair:'assets/eyWyc3EUQbySzGP7QftoB8.png',
+    deneb:'assets/q73RMpFACbpEcDfE4nRnzF.png',
+    vega:'assets/YqUuAl8ziWeN1eyBx40JZU.png',
+    polaris:'assets/474JP3RNsvszAcWhFigOMU.png',
+    sirius:'assets/on1JcsgtC67zaitN9BQz3f.png',
+    arcturus:'assets/8iiPIWBD8NTXjVo7VYrRpv.png',
+    capella:'assets/zsCFCtn9Lm1jkHPizUUF0R.png',
+    rigel:'assets/65clnViokIzcNe0bREGerj.png',
+    antares:'assets/uIVFwyEe6QxEgUlNGY2tSS.png',
+    betelgeuse:'assets/IzCwexYfI7MKX7xymBy7ur.png'
+  };
+  var STAR_LEVELS = [
+    {min:0,name:'月球',img:IMG.moon,color:'#c9d6e5',g:'solar'},
+    {min:40,name:'水星',img:IMG.mercury,color:'#b9a48c',g:'solar'},
+    {min:90,name:'金星',img:IMG.venus,color:'#e8b34a',g:'solar'},
+    {min:160,name:'地球',img:IMG.earth,color:'#4aa8d8',g:'solar'},
+    {min:260,name:'火星',img:IMG.mars,color:'#ff8a5b',g:'solar'},
+    {min:400,name:'木星',img:IMG.jupiter,color:'#e8b98a',g:'solar'},
+    {min:580,name:'土星',img:IMG.saturn,color:'#e8d3a0',g:'solar'},
+    {min:800,name:'天王星',img:IMG.uranus,color:'#9fd8dd',g:'solar'},
+    {min:1100,name:'海王星',img:IMG.neptune,color:'#5b7fe8',g:'solar'},
+    {min:1500,name:'太阳',img:IMG.sun,color:'#ffd166',g:'solar'},
+    {min:2000,name:'比邻星',img:IMG.proxima,color:'#ff786e',g:'stars'},
+    {min:2600,name:'南门二',img:IMG.alpha_cen,color:'#ffe8aa',g:'stars'},
+    {min:3300,name:'牛郎星',img:IMG.altair,color:'#cde4ff',g:'stars'},
+    {min:4100,name:'天津四',img:IMG.deneb,color:'#b9d0ff',g:'stars'},
+    {min:5000,name:'织女星',img:IMG.vega,color:'#d0e8ff',g:'stars'},
+    {min:6000,name:'北极星',img:IMG.polaris,color:'#fff2c0',g:'stars'},
+    {min:7100,name:'天狼星',img:IMG.sirius,color:'#cde8ff',g:'stars'},
+    {min:8300,name:'大角星',img:IMG.arcturus,color:'#ffbc80',g:'stars'},
+    {min:9600,name:'五车二',img:IMG.capella,color:'#ffe8b2',g:'stars'},
+    {min:11000,name:'参宿七',img:IMG.rigel,color:'#b2cdff',g:'stars'},
+    {min:12500,name:'心宿二',img:IMG.antares,color:'#ff8062',g:'stars'},
+    {min:14000,name:'参宿四',img:IMG.betelgeuse,color:'#ff6c54',g:'stars'}
+  ];
+  var STAR_FACTS = {
+    '月球':{type:'地球的卫星',rows:[['直径','约 3,474 公里'],['质量','约 7.35×10²² 千克'],['表面温度','−173 ~ 127 ℃'],['对比地球','直径约为地球的 1/4']],fun:'月球是离我们最近的天体，也是夜里抬头就能看见的星球，月相每天都在悄悄变化。'},
+    '水星':{type:'最小的行星',rows:[['直径','约 4,879 公里'],['质量','约地球的 0.055 倍'],['表面温度','−173 ~ 427 ℃'],['对比地球','直径约为地球的 0.38 倍']],fun:'水星离太阳最近，一年只有 88 天，白天热得能融化铅，夜晚却又极冷。'},
+    '金星':{type:'最热的行星',rows:[['直径','约 12,104 公里'],['质量','约地球的 0.8 倍'],['表面温度','约 464 ℃'],['对比地球','直径约为地球的 0.95 倍']],fun:'金星大小和地球相近，但厚厚的二氧化碳大气让它成为太阳系最热的行星。'},
+    '地球':{type:'我们的家园',rows:[['直径','约 12,742 公里'],['质量','约 5.97×10²⁴ 千克'],['平均温度','约 15 ℃'],['对比地球','1 个地球（基准）']],fun:'地球是目前唯一已知有生命的星球，表面约 71% 被液态水覆盖，是我们共同的家。'},
+    '火星':{type:'红色星球',rows:[['直径','约 6,779 公里'],['质量','约地球的 0.11 倍'],['表面温度','约 −63 ℃'],['对比地球','直径约为地球的一半']],fun:'火星土壤富含氧化铁所以呈红色，这里有太阳系最高的山——奥林帕斯山。'},
+    '木星':{type:'太阳系最大行星',rows:[['直径','约 139,820 公里'],['质量','约地球的 318 倍'],['云顶温度','约 −108 ℃'],['对比地球','内部能装下约 1,300 个地球']],fun:'木星是太阳系最大的行星，著名的大红斑是一场已经刮了几百年的巨型风暴。'},
+    '土星':{type:'戴光环的行星',rows:[['直径','约 116,460 公里'],['质量','约地球的 95 倍'],['云顶温度','约 −135 ℃'],['对比地球','直径约为地球的 9 倍']],fun:'土星有太阳系最壮观的光环，主要由无数冰块和碎石组成，它甚至轻得能浮在水上。'},
+    '天王星':{type:'躺着转的冰巨星',rows:[['直径','约 50,724 公里'],['质量','约地球的 14.5 倍'],['云顶温度','约 −197 ℃'],['对比地球','直径约为地球的 4 倍']],fun:'天王星几乎"躺着"绕太阳滚动，自转轴倾斜了 98 度，非常特别。'},
+    '海王星':{type:'最远的风暴之星',rows:[['直径','约 49,244 公里'],['质量','约地球的 17 倍'],['云顶温度','约 −201 ℃'],['对比地球','风速可达每小时 2,100 公里']],fun:'海王星是离太阳最远的行星，拥有太阳系最猛烈的风，蓝色来自大气中的甲烷。'},
+    '太阳':{type:'太阳系的恒星',rows:[['直径','约 139 万公里'],['质量','约地球的 33 万倍'],['表面温度','约 5,500 ℃'],['对比地球','直径约为 109 个地球并排']],fun:'太阳占了太阳系 99.86% 的质量，核心温度高达 1,500 万度，是地球所有光和热的来源。'},
+    '比邻星':{type:'最近的恒星·红矮星',rows:[['直径','约太阳的 0.3 倍'],['质量','约太阳的 0.12 倍'],['表面温度','约 3,000 ℃'],['亮度','仅为太阳的 0.17%']],fun:'比邻星距离我们约 4.24 光年，是太阳之外最近的恒星。'},
+    '南门二':{type:'类太阳的恒星系统',rows:[['直径','约太阳的 1.2 倍'],['质量','约太阳的 1.1 倍'],['表面温度','约 5,500 ℃'],['亮度','约太阳的 1.5 倍']],fun:'南门二也叫半人马座α星，是夜空中第 3 亮的恒星系统。'},
+    '牛郎星':{type:'快速自转的白星',rows:[['直径','约太阳的 1.6 倍'],['质量','约太阳的 1.8 倍'],['表面温度','约 7,300 ℃'],['亮度','约太阳的 11 倍']],fun:'牛郎星转一圈还不到 9 小时，和织女星隔着银河相望。'},
+    '天津四':{type:'蓝超巨星',rows:[['直径','约太阳的 200 倍'],['质量','约太阳的 19 倍'],['表面温度','约 8,000 ℃'],['亮度','约太阳的 20 万倍']],fun:'天津四是夏季大三角里最遥远、最明亮的一颗星。'},
+    '织女星':{type:'明亮的蓝白星',rows:[['直径','约太阳的 2.4 倍'],['质量','约太阳的 2.1 倍'],['表面温度','约 9,600 ℃'],['亮度','约太阳的 40 倍']],fun:'织女星是天琴座最亮星，曾被用作恒星亮度的标准。'},
+    '北极星':{type:'指示北方的黄超巨星',rows:[['直径','约太阳的 37 倍'],['质量','约太阳的 5 倍'],['表面温度','约 6,000 ℃'],['亮度','约太阳的 1,300 倍']],fun:'北极星几乎正对着地轴北端，千百年来一直帮人们辨别北方。'},
+    '天狼星':{type:'夜空最亮的恒星',rows:[['直径','约太阳的 1.7 倍'],['质量','约太阳的 2 倍'],['表面温度','约 9,900 ℃'],['亮度','约太阳的 25 倍']],fun:'天狼星是冬季夜空最亮的星，距离我们约 8.6 光年。'},
+    '大角星':{type:'橙黄色巨星',rows:[['直径','约太阳的 25 倍'],['质量','约太阳的 1 倍'],['表面温度','约 4,300 ℃'],['亮度','约太阳的 170 倍']],fun:'春天夜晚沿着北斗七星斗柄的弧线就能找到它。'},
+    '五车二':{type:'黄色巨星双星',rows:[['直径','约太阳的 11 倍'],['质量','约太阳的 2.6 倍'],['表面温度','约 5,000 ℃'],['亮度','约太阳的 80 倍']],fun:'五车二由两颗黄巨星组成，用望远镜才能分开看。'},
+    '参宿七':{type:'猎户座的蓝超巨星',rows:[['直径','约太阳的 78 倍'],['质量','约太阳的 21 倍'],['表面温度','约 12,000 ℃'],['亮度','约太阳的 12 万倍']],fun:'猎户座最亮的星之一，亮度是太阳的十几万倍。'},
+    '心宿二':{type:'天蝎座的红超巨星',rows:[['直径','约太阳的 680 倍'],['质量','约太阳的 12 倍'],['表面温度','约 3,600 ℃'],['亮度','约太阳的 7.5 万倍']],fun:'心宿二红得像火星，古希腊人称它"火星的对手"。'},
+    '参宿四':{type:'猎户座的红超巨星',rows:[['直径','约太阳的 900 倍'],['质量','约太阳的 16 倍'],['表面温度','约 3,600 ℃'],['亮度','约太阳的 10 万倍']],fun:'参宿四是恒星进化链里的"终极 BOSS"，直径约为太阳的 900 倍。'}
+  };
+  var PRESETS = {
+    gain:[{label:'8点前完成作业',points:20},{label:'8点后完成作业',points:15},{label:'运动打卡',points:10},{label:'收拾桌子书包',points:5},{label:'作业完成工整',points:5},{label:'配合拍照',points:5}],
+    use:[{label:'平板手机时间'},{label:'购买零食玩具'}]
+  };
+  var QUICK_NUMS = [5,10,15,20,30];
+  var SLOGANS = [
+    '每一份努力都算数，攒起来就是一片星空',
+    '今天的小进步，是明天的大宇宙',
+    '攒下每一分，飞向下一颗星球',
+    '好习惯，一点一点攒成满天星辰',
+    '从月球出发，把努力变成一路的星光',
+    '数据存在手机本地，离线随时记录成长',
+    '孩子每进一步，就点亮一颗星',
+    '一颗星一段旅程，一分努力一次成长'
+  ];
+  function initSlogan(){ var box=document.getElementById('slogan'); if(box&&SLOGANS.length){ box.textContent=SLOGANS[Math.floor(Math.random()*SLOGANS.length)]; } }
+  initSlogan();
+
+  /* ===== 深浅主题切换（默认深色） ===== */
+  var THEME_KEY='points-bank-theme-v1';
+  var MOON_PATH='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z';
+  var SUN_PATH='M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4';
+  var ICON_192='assets/Rce24Cuva2vc5IXjkCtNDU.png';
+  var ICON_512='assets/BDmbLFo5zZPWHzP3xb0KhR.png';
+  function applyTheme(t){
+    var isLight=(t==='light');
+    document.documentElement.setAttribute('data-theme', isLight?'light':'dark');
+    var btn=$('themeBtn');
+    if(btn){
+      btn.title=isLight?'切换到深色':'切换到浅色';
+      btn.setAttribute('aria-label',btn.title);
+      var icon=$('themeIcon');
+      if(icon){ var p=icon.querySelector('path'); if(p) p.setAttribute('d', isLight?SUN_PATH:MOON_PATH); }
+    }
+    var metaTheme=document.getElementById('metaThemeColor');
+    if(metaTheme) metaTheme.setAttribute('content', isLight?'#f4f6fb':'#0a0c26');
+    var metaStatus=document.getElementById('metaStatusBar');
+    if(metaStatus) metaStatus.setAttribute('content', isLight?'default':'black-translucent');
+    try{ localStorage.setItem(THEME_KEY,t); }catch(e){}
+    if(window.AndroidBridge&&typeof window.AndroidBridge.setTheme==='function'){
+      try{ window.AndroidBridge.setTheme(isLight); }catch(e){}
+    }
+  }
+  var savedTheme='dark';
+  try{ savedTheme=localStorage.getItem(THEME_KEY)||'dark'; }catch(e){}
+  applyTheme(savedTheme);
+  (function bindTheme(){
+    var b=$('themeBtn');
+    if(b){ b.addEventListener('click',function(){
+      var cur=document.documentElement.getAttribute('data-theme');
+      applyTheme(cur==='light'?'dark':'light');
+    }); }
+  })();
+
+  /* ===== PWA：内联 manifest + meta（平台不支持独立静态文件，用 data URI 实现可安装体验） ===== */
+  (function setupPWA(){
+    var manifest={
+      name:'小玉米的积分 · 星际银行', short_name:'小玉米积分',
+      description:'记录孩子的每份努力，攒起来就是一片星空',
+      start_url:'.', scope:'.', display:'standalone', orientation:'portrait',
+      background_color:'#0a0c26', theme_color:'#0a0c26', lang:'zh-CN',
+      icons:[
+        {src:ICON_192,sizes:'192x192',type:'image/png',purpose:'any'},
+        {src:ICON_512,sizes:'512x512',type:'image/png',purpose:'any maskable'}
+      ]
+    };
+    var mJson=JSON.stringify(manifest);
+    var mUrl;
+    try{ mUrl=URL.createObjectURL(new Blob([mJson],{type:'application/manifest+json'})); }
+    catch(e){ mUrl='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(mJson); }
+    if(!document.querySelector('link[rel="manifest"]')){
+      var l=document.createElement('link'); l.rel='manifest'; l.href=mUrl; document.head.appendChild(l);
+    }
+    function addMeta(id,name,content){
+      var m=document.getElementById(id); if(m){ m.setAttribute('content',content); return; }
+      m=document.createElement('meta'); m.id=id; m.name=name; m.setAttribute('content',content); document.head.appendChild(m);
+    }
+    addMeta('metaThemeColor','theme-color','#0a0c26');
+    addMeta('metaStatusBar','apple-mobile-web-app-status-bar-style','black-translucent');
+    addMeta('','apple-mobile-web-app-capable','yes');
+    addMeta('','mobile-web-app-capable','yes');
+    addMeta('','apple-mobile-web-app-title','小玉米积分');
+    addMeta('','application-name','小玉米积分');
+    // apple-touch-icon
+    if(!document.querySelector('link[rel="apple-touch-icon"]')){
+      var ai=document.createElement('link'); ai.rel='apple-touch-icon'; ai.href=ICON_192; document.head.appendChild(ai);
+    }
+  })();
+
+  function pad2(n){ return n<10?'0'+n:''+n; }
+  function dateOffsetStr(daysAgo){ var d=new Date(); d.setDate(d.getDate()-daysAgo); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+  function todayStr(){ return dateOffsetStr(0); }
+  function $(id){ return document.getElementById(id); }
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('show');},2200); }
+  function showErr(msg){ var b=$('errBox'); b.textContent=''; var d=document.createElement('div'); d.className='err'; d.textContent=msg; b.appendChild(d); }
+  function bind(el){ if(!el)return; el.setAttribute('data-sp-bindable','database'); el.setAttribute('data-sp-database-id',DATABASE_ID); }
+
+  // 音效
+  var audioCtx=null;
+  function playTone(freq,start,dur,wave,vol){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+      if(!audioCtx)audioCtx=new AC();
+      if(audioCtx.state==='suspended')audioCtx.resume();
+      var osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+      osc.type=wave||'sine'; osc.frequency.setValueAtTime(freq,audioCtx.currentTime+start);
+      g.gain.setValueAtTime(0.0001,audioCtx.currentTime+start);
+      g.gain.exponentialRampToValueAtTime(vol||0.16,audioCtx.currentTime+start+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+start+dur);
+      osc.connect(g);g.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime+start);osc.stop(audioCtx.currentTime+start+dur+0.03);
+    }catch(e){}
+  }
+  function soundGain(){ playTone(523.25,0,.15,'sine',.18);playTone(659.25,.1,.15,'sine',.18);playTone(783.99,.2,.16,'sine',.18);playTone(1046.5,.3,.3,'sine',.2); }
+  function soundUse(){ playTone(880,0,.16,'triangle',.15);playTone(622.25,.14,.28,'triangle',.15); }
+  function celebrate(){ var icons=['★','✦','✧','●'];for(var i=0;i<18;i++){var p=document.createElement('span');p.className='particle';p.textContent=icons[i%icons.length];p.style.left=(Math.random()*94+2)+'vw';p.style.fontSize=(13+Math.floor(Math.random()*14))+'px';p.style.color=['#ffd166','#ff8f1f','#34d399','#818cf8'][i%4];p.style.setProperty('--dur',(1.5+Math.random()*1.2)+'s');p.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(p);setTimeout((function(n){return function(){if(n.parentNode)n.parentNode.removeChild(n);};})(p),3200);} }
+  function flyScore(isGain,amount){ var el=document.createElement('div');el.className='score-fly '+(isGain?'gain':'use');el.textContent=(isGain?'+':'−')+Math.abs(amount);document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},1350); }
+
+  // 状态
+  var rows=[];
+  var period='week', filter='all', statTab='trend', listLimit=8;
+  var atlasGroup='solar', atlasExpanded=false;
+  var mode='gain', editId=null, curBalance=0, curLevelIdx=0;
+  var mapTextToId={};
+  var customItems={gain:[],use:[]}, hiddenBuiltin={gain:{},use:{}};
+  var ready=false, submitting=false;
+
+  function levelAt(totalGain){ var idx=0;for(var i=0;i<STAR_LEVELS.length;i++){if(totalGain>=STAR_LEVELS[i].min)idx=i;}return idx; }
+
+  // 主渲染
+  function render(){
+    var totalGain=0,totalUse=0,wGain=0,wUse=0,mGain=0,mUse=0;
+    var now=new Date();
+    var wd=now.getDay(),mondayOffset=(wd===0)?6:(wd-1);
+    var mondayStr=dateOffsetStr(mondayOffset);
+    var monthStr=now.getFullYear()+'-'+pad2(now.getMonth()+1)+'-01';
+    var today=dateOffsetStr(0);
+    rows.forEach(function(r){
+      var v=Number(r['积分变动'])||0;
+      if(v>=0)totalGain+=v; else totalUse+=(-v);
+      var dstr=String(r['日期']||'').slice(0,10);
+      if(dstr&&dstr<=today){
+        if(dstr>=mondayStr){ if(v>=0)wGain+=v; else wUse+=(-v); }
+        if(dstr>=monthStr){ if(v>=0)mGain+=v; else mUse+=(-v); }
+      }
+    });
+    curBalance=totalGain-totalUse;
+    curLevelIdx=levelAt(totalGain);
+    var lv=STAR_LEVELS[curLevelIdx], nxt=STAR_LEVELS[curLevelIdx+1];
+    $('balance').textContent=curBalance; bind($('balance'));
+    $('lvPillImg').src=lv.img;
+    $('lvPillTxt').textContent='Lv.'+(curLevelIdx+1)+' '+lv.name;
+    $('heroPlanetImg').src=lv.img; $('heroPlanetImg').style.setProperty('--glow',lv.color);
+    var pct=nxt?Math.max(0,Math.min(100,Math.round((totalGain-lv.min)/(nxt.min-lv.min)*100))):100;
+    $('evoLabel').textContent='累计 '+totalGain+' 分 · 第 '+(curLevelIdx+1)+'/22 级';
+    $('evoRemain').textContent=nxt?('距「'+nxt.name+'」差 '+(nxt.min-totalGain)+' 分'):'已登顶宇宙之王';
+    $('evoBar').style.width=pct+'%';
+    $('evoStart').textContent=lv.name+' '+lv.min;
+    $('evoEnd').textContent=nxt?(nxt.name+' '+nxt.min):'MAX 14000';
+    var g=period==='week'?wGain:(period==='month'?mGain:totalGain);
+    var u=period==='week'?wUse:(period==='month'?mUse:totalUse);
+    var net=g-u;
+    $('mGain').textContent='+'+g; $('mUse').textContent='-'+u;
+    $('mNet').textContent=(net>=0?'+':'')+net;
+    $('mNet').style.color=net>=0?'#fde68a':'#fda4af';
+    renderList();
+    renderAtlas(totalGain);
+    renderStats();
+  }
+
+  // 明细：按天分组 + 筛选 + 点击展开
+  function renderList(){
+    var filtered=rows.filter(function(r){ var v=Number(r['积分变动'])||0; if(filter==='gain')return v>=0; if(filter==='use')return v<0; return true; });
+    $('listCnt').textContent='共 '+filtered.length+' 笔';
+    var box=$('listBox'); box.textContent='';
+    $('loading').style.display='none';
+    if(!filtered.length){ box.innerHTML='<div style="text-align:center;padding:28px 0;color:var(--sub);font-size:13px;">还没有符合条件的记录</div>'; $('moreBtn').style.display='none'; return; }
+    var shown=filtered.slice(0,listLimit);
+    var today=dateOffsetStr(0),yest=dateOffsetStr(1);
+    var groups=[],gmap={};
+    shown.forEach(function(r){
+      var d=String(r['日期']||'').slice(0,10)||'未知日期';
+      if(!gmap[d]){gmap[d]={date:d,items:[],net:0};groups.push(gmap[d]);}
+      gmap[d].items.push(r);gmap[d].net+=(Number(r['积分变动'])||0);
+    });
+    groups.forEach(function(grp){
+      var wrap=document.createElement('div');wrap.className='day-group';
+      var hd=document.createElement('div');hd.className='day-hd';
+      var label=grp.date===today?'今天':(grp.date===yest?'昨天':grp.date.slice(5).replace('-','月')+'日');
+      var netSpan=document.createElement('span');netSpan.className='num';netSpan.textContent='当日 '+(grp.net>=0?'+':'')+grp.net;
+      var labelSpan=document.createElement('span');labelSpan.textContent=label;
+      hd.appendChild(labelSpan);hd.appendChild(netSpan);wrap.appendChild(hd);
+      grp.items.forEach(function(r){
+        var delta=Number(r['积分变动'])||0,isGain=delta>=0;
+        var rw=document.createElement('div');rw.className='row-wrap';
+        var rawDate=String(r['日期']||'');
+        var hhmm=rawDate.length>=16?rawDate.slice(11,16):'';
+        if(hhmm==='00:00')hhmm='';
+        var row=document.createElement('div');row.className='row';
+        var ico=document.createElement('div');ico.className='ico '+(isGain?'gain':'use');
+        ico.textContent=isGain?'⭐':'🎁';
+        var meta=document.createElement('div');meta.className='rmeta';
+        var t=document.createElement('div');t.className='t';t.textContent=String(r['事项']||'未填写事项');
+        var d=document.createElement('div');d.className='d';
+        var tag=document.createElement('span');tag.textContent=isGain?'加分':'兑换';d.appendChild(tag);
+        if(hhmm){var ts=document.createElement('span');ts.textContent='· '+hhmm;d.appendChild(ts);}
+        meta.appendChild(t);meta.appendChild(d);
+        var dv=document.createElement('div');dv.className='delta num '+(isGain?'gain':'use');dv.textContent=(isGain?'+':'−')+Math.abs(delta);
+        row.appendChild(ico);row.appendChild(meta);row.appendChild(dv);
+        var acts=document.createElement('div');acts.className='row-actions';
+        var bEdit=document.createElement('button');bEdit.type='button';bEdit.className='act-chip act-edit';bEdit.textContent='编辑';
+        var bDel=document.createElement('button');bDel.type='button';bDel.className='act-chip act-del';bDel.textContent='删除';
+        bEdit.addEventListener('click',function(e){e.stopPropagation();openFormForEdit(r);});
+        bDel.addEventListener('click',function(e){e.stopPropagation();deleteRow(r);});
+        acts.appendChild(bEdit);acts.appendChild(bDel);
+        row.addEventListener('click',function(){
+          var was=rw.classList.contains('expanded');
+          box.querySelectorAll('.row-wrap.expanded').forEach(function(el){el.classList.remove('expanded');});
+          if(!was)rw.classList.add('expanded');
+        });
+        rw.appendChild(row);rw.appendChild(acts);wrap.appendChild(rw);
+      });
+      box.appendChild(wrap);
+    });
+    if(filtered.length>listLimit){ $('moreBtn').style.display='';$('moreBtn').textContent='查看更多（剩余 '+(filtered.length-listLimit)+' 笔）'; }
+    else{ $('moreBtn').style.display='none'; }
+  }
+
+  // 图鉴：分Tab + 折叠
+  function renderAtlas(totalGain){
+    var unlocked=STAR_LEVELS.filter(function(L){return totalGain>=L.min;}).length;
+    $('atlasCount').textContent=unlocked+' / '+STAR_LEVELS.length;
+    var groupList=STAR_LEVELS.filter(function(L){return L.g===atlasGroup;});
+    var visible=atlasExpanded?groupList:groupList.slice(0,8);
+    var box=$('badgesBox');box.textContent='';
+    visible.forEach(function(L){
+      var on=totalGain>=L.min,isCur=STAR_LEVELS[curLevelIdx].name===L.name;
+      var m=document.createElement('div');m.className='medal'+(on?' on':'')+(isCur?' cur':'');
+      var mi=document.createElement('div');mi.className='mi';
+      var im=document.createElement('img');im.src=L.img;im.alt=L.name;im.loading='lazy';mi.appendChild(im);
+      if(!on){var lk=document.createElement('span');lk.className='lock-dot';lk.textContent='🔒';mi.appendChild(lk);}
+      var mn=document.createElement('div');mn.className='mn';mn.textContent=L.name;
+      var md=document.createElement('div');md.className='md num';md.textContent=on?(isCur?'当前':'已点亮'):(L.min+'分');
+      m.appendChild(mi);m.appendChild(mn);m.appendChild(md);
+      if(on){m.addEventListener('click',function(){openStarCard(L.name,false);});}
+      box.appendChild(m);
+    });
+    if(groupList.length>8){ $('atlasToggle').style.display='';$('atlasToggle').textContent=atlasExpanded?'收起图鉴 ▲':('展开全部 '+groupList.length+' 颗 ▼'); }
+    else{ $('atlasToggle').style.display='none'; }
+  }
+
+  // 数据统计：趋势图 + 项目榜
+  function renderStats(){
+    if(statTab==='trend') renderTrend(rows); else renderItemStat(rows);
+  }
+  function renderTrend(data){
+    var chart=$('trendChart');chart.textContent='';
+    var now=new Date(),wd=now.getDay(),mondayOffset=(wd===0)?6:(wd-1);
+    var thisMonday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-mondayOffset);
+    var WEEKS=8,weeks=[],pad=function(n){return n<10?'0'+n:''+n;};
+    for(var i=WEEKS-1;i>=0;i--){var start=new Date(thisMonday.getFullYear(),thisMonday.getMonth(),thisMonday.getDate()-i*7);weeks.push({start:start,gain:0,use:0});}
+    data.forEach(function(r){
+      var v=Number(r['积分变动'])||0,dstr=String(r['日期']||'').slice(0,10);
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(dstr))return;
+      var d=new Date(dstr+'T00:00:00');if(isNaN(d.getTime()))return;
+      var dw=d.getDay(),off=(dw===0)?6:(dw-1);
+      var mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off);
+      for(var k=0;k<weeks.length;k++){ if(mon.getTime()===weeks[k].start.getTime()){ if(v>=0)weeks[k].gain+=v;else weeks[k].use+=(-v);break;} }
+    });
+    var max=1;weeks.forEach(function(w){if(w.gain>max)max=w.gain;if(w.use>max)max=w.use;});
+    var hasData=weeks.some(function(w){return w.gain>0||w.use>0;});
+    if(!hasData){var e=document.createElement('div');e.className='tr-empty';e.textContent='记录几笔后，这里会显示最近 8 周的积分趋势～';chart.appendChild(e);return;}
+    weeks.forEach(function(w,idx){
+      var col=document.createElement('div');col.className='tr-col';
+      var bars=document.createElement('div');bars.className='tr-bars';
+      var g=document.createElement('div');g.className='tr-bar gain';g.style.height=w.gain>0?Math.max(4,Math.round(w.gain/max*100))+'%':'2px';g.title='获得 '+w.gain;
+      if(w.gain>0){var gv=document.createElement('span');gv.className='tr-val gain';gv.textContent=String(w.gain);g.appendChild(gv);}
+      var u=document.createElement('div');u.className='tr-bar use';u.style.height=w.use>0?Math.max(4,Math.round(w.use/max*100))+'%':'2px';u.title='兑换 '+w.use;
+      if(w.use>0){var uv=document.createElement('span');uv.className='tr-val use';uv.textContent=String(w.use);u.appendChild(uv);}
+      bars.appendChild(g);bars.appendChild(u);col.appendChild(bars);
+      var lab=document.createElement('div');lab.className='tr-lab';lab.textContent=(idx===weeks.length-1)?'本周':(pad(w.start.getMonth()+1)+'/'+pad(w.start.getDate()));
+      col.appendChild(lab);chart.appendChild(col);
+    });
+  }
+  function renderItemStat(data){
+    var box=$('itemStatBox');box.textContent='';
+    var gainMap={},useMap={};
+    data.forEach(function(r){
+      var name=String(r['事项']||'').trim()||'（未填写）',v=Number(r['积分变动'])||0;
+      if(v>0){if(!gainMap[name])gainMap[name]={sum:0,cnt:0};gainMap[name].sum+=v;gainMap[name].cnt++;}
+      else if(v<0){if(!useMap[name])useMap[name]={sum:0,cnt:0};useMap[name].sum+=(-v);useMap[name].cnt++;}
+    });
+    function toList(map){var arr=[];for(var k in map){if(map.hasOwnProperty(k))arr.push({name:k,sum:map[k].sum,cnt:map[k].cnt});}arr.sort(function(a,b){return b.sum-a.sum;});return arr;}
+    function renderGroup(title,cls,list){
+      var h=document.createElement('div');h.className='itemstat-sub '+cls;h.textContent=title;box.appendChild(h);
+      if(!list.length){var e=document.createElement('div');e.className='is-empty';e.textContent='暂无记录';box.appendChild(e);return;}
+      list.slice(0,8).forEach(function(it,idx){
+        var row=document.createElement('div');row.className='is-row';
+        var rank=document.createElement('div');rank.className='is-rank';rank.textContent=String(idx+1);
+        var name=document.createElement('div');name.className='is-name';name.textContent=it.name;name.title=it.name;
+        var cnt=document.createElement('span');cnt.className='is-count';cnt.textContent=it.cnt+' 次';name.appendChild(cnt);
+        var val=document.createElement('div');val.className='is-val '+cls;val.textContent=(cls==='gain'?'+':'−')+it.sum;
+        row.appendChild(rank);row.appendChild(name);row.appendChild(val);box.appendChild(row);
+      });
+    }
+    renderGroup('⭐ 获得积分的项目','gain',toList(gainMap));
+    renderGroup('🎁 扣除积分的项目','use',toList(useMap));
+  }
+
+  // 星球知识卡 / 升级弹窗
+  function openStarCard(name,isLevelUp){
+    var f=STAR_FACTS[name];if(!f)return;
+    var L=null;for(var i=0;i<STAR_LEVELS.length;i++){if(STAR_LEVELS[i].name===name){L=STAR_LEVELS[i];break;}}
+    var card=$('starModalCard');card.classList.toggle('levelup',!!isLevelUp);
+    $('starPromo').textContent='🎉 恭喜进化为【'+name+'】';
+    $('fcImg').src=L?L.img:'';$('fcName').textContent=name;$('fcType').textContent=f.type;
+    var data=$('fbData');data.textContent='';
+    f.rows.forEach(function(r){var row=document.createElement('div');row.className='srow';var a=document.createElement('span');a.textContent=r[0];var b=document.createElement('span');b.textContent=r[1];row.appendChild(a);row.appendChild(b);data.appendChild(row);});
+    $('fbFun').textContent=f.fun;
+    $('starMask').classList.add('open');
+  }
+  $('lvPill').addEventListener('click',function(){openStarCard(STAR_LEVELS[curLevelIdx].name,false);});
+  $('heroPlanetBtn').addEventListener('click',function(){openStarCard(STAR_LEVELS[curLevelIdx].name,false);});
+  $('starClose').addEventListener('click',function(){$('starMask').classList.remove('open');});
+  $('starMask').addEventListener('click',function(e){if(e.target===$('starMask'))$('starMask').classList.remove('open');});
+
+  // 切换控件
+  $('periodSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;period=b.dataset.p;$('periodSeg').querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});render();});
+  $('filterPills').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filter=b.dataset.f;listLimit=8;$('filterPills').querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});renderList();});
+  $('moreBtn').addEventListener('click',function(){listLimit+=12;renderList();});
+  $('atlasTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;atlasGroup=b.dataset.g;atlasExpanded=false;$('atlasTabs').querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});var tg=rows.reduce(function(s,r){var v=Number(r['积分变动'])||0;return s+(v>0?v:0);},0);renderAtlas(tg);});
+  $('atlasToggle').addEventListener('click',function(){atlasExpanded=!atlasExpanded;var tg=rows.reduce(function(s,r){var v=Number(r['积分变动'])||0;return s+(v>0?v:0);},0);renderAtlas(tg);});
+  $('statTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;statTab=b.dataset.s;$('statTabs').querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});$('trendPane').style.display=statTab==='trend'?'':'none';$('itemPane').style.display=statTab==='items'?'':'none';renderStats();});
+
+  // 表单抽屉
+  function currentPresetList(){
+    var builtin=(PRESETS[mode]||[]).filter(function(it){return !hiddenBuiltin[mode][it.label];}).map(function(it){return {label:it.label,points:(it.points!=null?it.points:null),custom:false};});
+    var mine=(customItems[mode]||[]).map(function(it){return {label:it.label,points:(it.points!=null?it.points:null),custom:true,id:it.id};});
+    return builtin.concat(mine);
+  }
+  function renderPresets(){
+    var box=$('presetChips');box.textContent='';
+    currentPresetList().forEach(function(item){
+      var b=document.createElement('button');b.type='button';
+      b.className='chip '+mode+($('matter').value.trim()===item.label?' sel':'');
+      var sp=document.createElement('span');sp.textContent=item.label;
+      var cp=document.createElement('span');cp.className='cp';cp.textContent=(mode==='gain'?'+':'-')+(item.points!=null?item.points:'?');
+      b.appendChild(sp);b.appendChild(cp);
+      b.addEventListener('click',function(){ $('matter').value=item.label;if(item.points!=null)$('points').value=item.points;renderPresets();renderQuickNums();saveDraftSoon(); });
+      box.appendChild(b);
+    });
+  }
+  function renderQuickNums(){
+    var box=$('quickNums');box.textContent='';
+    QUICK_NUMS.forEach(function(n){var b=document.createElement('button');b.type='button';b.className='chip num'+(Number($('points').value)===n?' sel':'');b.textContent=(mode==='gain'?'+':'-')+n+' 分';b.addEventListener('click',function(){$('points').value=n;renderQuickNums();saveDraftSoon();});box.appendChild(b);});
+  }
+  function setMode(m){
+    mode=m;var isGain=(m==='gain');
+    $('tabGain').classList.toggle('active',isGain);$('tabUse').classList.toggle('active',!isGain);
+    $('matterLabel').textContent=isGain?'做了什么好事？':'想兑换什么奖励？';
+    $('pointsLabel').textContent=isGain?'加分分值':'扣除分值（当前可用 '+curBalance+' 分）';
+    $('matter').placeholder=isGain?'例如：8点前完成作业':'例如：平板 30 分钟';
+    $('submitBtn').className='submit-btn '+(isGain?'gain':'use');
+    $('submitBtn').textContent=editId?'保存修改':(isGain?'确认加分':'确认兑换');
+    $('manageTitle').textContent='管理「'+(isGain?'加分':'兑换')+'」快捷项';
+    renderPresets();renderQuickNums();saveDraftSoon();
+  }
+  function syncDateQuick(){ var v=$('dateVal').value;$('btnToday').classList.toggle('sel',v===dateOffsetStr(0));$('btnYesterday').classList.toggle('sel',v===dateOffsetStr(1)); }
+  function openForm(){
+    editId=null;$('sheetTitle').textContent='记一笔积分';
+    $('matter').value='';$('points').value='';$('dateVal').value=dateOffsetStr(0);syncDateQuick();
+    setMode('gain');$('formMask').classList.add('open');applyDraft();
+  }
+  function openFormForEdit(r){
+    editId=r._id;var delta=Number(r['积分变动'])||0;
+    $('sheetTitle').textContent='编辑记录';
+    $('matter').value=String(r['事项']||'');$('points').value=Math.abs(delta);
+    $('dateVal').value=String(r['日期']||'').slice(0,10)||dateOffsetStr(0);syncDateQuick();
+    setMode(delta>=0?'gain':'use');$('formMask').classList.add('open');
+  }
+  $('fabBtn').addEventListener('click',openForm);
+  $('formClose').addEventListener('click',function(){$('formMask').classList.remove('open');});
+  $('formMask').addEventListener('click',function(e){if(e.target===$('formMask'))$('formMask').classList.remove('open');});
+  $('tabGain').addEventListener('click',function(){setMode('gain');});
+  $('tabUse').addEventListener('click',function(){setMode('use');});
+  $('btnToday').addEventListener('click',function(){$('dateVal').value=dateOffsetStr(0);syncDateQuick();saveDraftSoon();});
+  $('btnYesterday').addEventListener('click',function(){$('dateVal').value=dateOffsetStr(1);syncDateQuick();saveDraftSoon();});
+  $('dateVal').addEventListener('change',function(){syncDateQuick();saveDraftSoon();});
+  $('matter').addEventListener('input',function(){renderPresets();saveDraftSoon();});
+  $('points').addEventListener('input',function(){renderQuickNums();saveDraftSoon();});
+
+  // 草稿缓存
+  function readDraft(){try{return JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}')||{};}catch(e){return {};}}
+  function saveDraft(){if(editId)return;try{localStorage.setItem(DRAFT_KEY,JSON.stringify({matter:$('matter').value,points:$('points').value,dateVal:$('dateVal').value,mode:mode}));}catch(e){}}
+  function saveDraftSoon(){clearTimeout(saveDraftSoon._t);saveDraftSoon._t=setTimeout(saveDraft,300);}
+  function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
+  function applyDraft(){if(editId)return;var d=readDraft();if(d.matter)$('matter').value=d.matter;if(d.points)$('points').value=d.points;if(d.dateVal){$('dateVal').value=d.dateVal;}else{$('dateVal').value=dateOffsetStr(0);}syncDateQuick();if(d.mode==='use')setMode('use');else setMode('gain');renderPresets();renderQuickNums();}
+
+  // 自定义项目：本地读取 / 管理
+  function loadCustomItems(done){
+    try{
+      db.query({databaseId:CUSTOM_DB,pageSize:200}).then(function(result){
+        customItems={gain:[],use:[]};hiddenBuiltin={gain:{},use:{}};
+        (result.results||[]).forEach(function(r){
+          var name=String(r['名称']||'').trim(),cat=String(r['类型']||''),pts=Number(r['分值']);
+          if(!name)return;
+          if(cat==='hide_gain'||cat==='hide_use'){ var hm=(cat==='hide_gain')?'gain':'use';hiddenBuiltin[hm][name]=r._id;return; }
+          if(cat!=='gain'&&cat!=='use')return;
+          customItems[cat].push({id:r._id,label:name,points:(isFinite(pts)&&pts>0)?pts:null});
+        });
+        renderPresets();renderManageList();if(done)done();
+      }).catch(function(err){console.error('[database] 自定义项目读取失败:',err);if(done)done();});
+    }catch(err){if(done)done();}
+  }
+  function renderManageList(){
+    var box=$('manageList');if(!box)return;box.textContent='';
+    var builtin=PRESETS[mode]||[],list=customItems[mode]||[];
+    builtin.forEach(function(it){
+      var hiddenId=hiddenBuiltin[mode][it.label];
+      var row=document.createElement('div');row.className='manage-item';
+      var n=document.createElement('span');n.className='mname';n.textContent=it.label+(hiddenId?'（已隐藏）':'');
+      var p=document.createElement('span');p.className='mpts';p.textContent='内置';
+      var btn=document.createElement('button');btn.className='mdel';btn.type='button';
+      if(hiddenId){btn.textContent='恢复';btn.addEventListener('click',function(){restoreBuiltin(hiddenId,it.label);});}
+      else{btn.textContent='隐藏';btn.addEventListener('click',function(){hideBuiltin(it.label);});}
+      row.appendChild(n);row.appendChild(p);row.appendChild(btn);box.appendChild(row);
+    });
+    list.forEach(function(it){
+      var row=document.createElement('div');row.className='manage-item';
+      var n=document.createElement('span');n.className='mname';n.textContent=it.label;
+      var p=document.createElement('span');p.className='mpts';p.textContent=it.points!=null?(it.points+' 分'):'不限分值';
+      var del=document.createElement('button');del.className='mdel';del.type='button';del.textContent='删除';
+      del.addEventListener('click',function(){deleteCustomItem(it.id,it.label);});
+      row.appendChild(n);row.appendChild(p);row.appendChild(del);box.appendChild(row);
+    });
+  }
+  function hideBuiltin(label){
+    if(!confirm('隐藏内置快捷项「'+label+'」？\n（只是不在快捷栏显示，已记录的积分不受影响，之后可恢复）'))return;
+    var props={'名称':{text:label},'类型':{text:'hide_'+mode},'分值':{number:0}};
+    try{db.addRecord({databaseId:CUSTOM_DB,properties:props}).then(function(){toast('已隐藏：'+label);loadCustomItems();}).catch(function(){toast('操作失败，请重试');});}catch(e){toast('操作失败，请重试');}
+  }
+  function restoreBuiltin(id,label){
+    try{db.deleteRecord({databaseId:CUSTOM_DB,recordId:id}).then(function(){toast('已恢复：'+label);loadCustomItems();}).catch(function(){toast('操作失败，请重试');});}catch(e){toast('操作失败，请重试');}
+  }
+  function deleteCustomItem(id,label){
+    if(!id){toast('这条项目无法删除，请刷新后重试');return;}
+    if(!confirm('删除常用项目「'+label+'」？\n（只会删除这个快捷选项，已记录的积分不受影响）'))return;
+    try{db.deleteRecord({databaseId:CUSTOM_DB,recordId:id}).then(function(){toast('已删除：'+label);loadCustomItems();}).catch(function(){toast('删除失败，请重试');});}catch(e){toast('删除失败，请重试');}
+  }
+  function addCustomItem(){
+    var name=$('customName').value.trim(),pts=parseFloat($('customPoints').value);
+    if(!name){toast('请填写项目名称');$('customName').focus();return;}
+    if($('customPoints').value.trim()!==''){ if(!isFinite(pts)||pts<=0){toast('分值需为大于 0 的数字');$('customPoints').focus();return;} }else{pts=0;}
+    var props={'名称':{text:name},'类型':{text:mode},'分值':{number:pts}};
+    if($('customAddBtn').disabled)return;
+    $('customAddBtn').disabled=true;
+    try{db.addRecord({databaseId:CUSTOM_DB,properties:props}).then(function(){toast('已添加：'+name);$('customName').value='';$('customPoints').value='';loadCustomItems();}).catch(function(){toast('添加失败，请重试');}).then(function(){$('customAddBtn').disabled=false;});}catch(e){toast('添加失败，请重试');$('customAddBtn').disabled=false;}
+  }
+  $('manageBtn').addEventListener('click',function(){var open=$('managePanel').style.display!=='none';$('managePanel').style.display=open?'none':'';$('manageBtn').textContent=open?'⚙️ 管理常用项目（添加 / 删除 / 隐藏）':'收起管理面板';if(!open)renderManageList();});
+  $('customAddBtn').addEventListener('click',addCustomItem);
+
+  // 导出备份
+  function csvCell(v){var s=(v==null)?'':String(v);if(/[",\r\n]/.test(s)){s='"'+s.replace(/"/g,'""')+'"';}return s;}
+  function exportBackup(){
+    var head=['事项','类型','积分变动','日期'],lines=[head.map(csvCell).join(',')];
+    rows.forEach(function(r){
+      var dateStr=String(r['日期']||'');
+      var typeText=String(r['类型']||''),delta=Number(r['积分变动'])||0;
+      lines.push([csvCell(String(r['事项']||'')),csvCell(typeText),csvCell(delta),csvCell(dateStr)].join(','));
+    });
+    var balance=0;rows.forEach(function(r){balance+=(Number(r['积分变动'])||0);});
+    lines.push('');lines.push('"本文件由「小玉米的积分」导出，共 '+rows.length+' 笔记录，当前积分 '+balance+' 分"');
+    var csv='\ufeff'+lines.join('\r\n');
+    try{
+      var fname='小玉米的积分_备份_'+dateOffsetStr(0)+'.csv';
+      if(window.AndroidBridge&&typeof window.AndroidBridge.saveCsv==='function'){
+        window.AndroidBridge.saveCsv(fname,csv);
+        toast('请选择保存位置（共 '+rows.length+' 笔记录）');
+      }else{
+        var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+        a.href=url;a.download=fname;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},1000);
+        toast('已导出 '+rows.length+' 笔记录');
+      }
+    }catch(err){toast('导出失败，请重试');}
+  }
+  $('exportBtn').addEventListener('click',exportBackup);
+
+  // 导入恢复
+  function parseCSVLine(line){var cells=[],cur='',inQuote=false;for(var i=0;i<line.length;i++){var c=line.charAt(i);if(c==='"'){if(inQuote&&line.charAt(i+1)==='"'){cur+='"';i++;}else inQuote=!inQuote;}else if(c===','&&!inQuote){cells.push(cur);cur='';}else{cur+=c;}}cells.push(cur);return cells;}
+  function parseBackupCSV(text){
+    if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+    var lines=text.split(/\r?\n/),out=[];
+    lines.forEach(function(line){
+      if(!line.trim())return;
+      var cells=parseCSVLine(line);if(cells.length<4)return;
+      var matter=String(cells[0]).trim(),typeText=String(cells[1]).trim(),delta=Number(cells[2]),dateStr=String(cells[3]).trim();
+      if(!matter||!isFinite(delta))return;
+      if(typeText!=='加分'&&typeText!=='兑换扣分')return;
+      if(!/^\d{4}-\d{2}-\d{2}/.test(dateStr))return;
+      var signed=(typeText==='兑换扣分')?-Math.abs(delta):Math.abs(delta);
+      out.push({matter:matter,typeText:typeText,delta:signed,date:dateStr});
+    });
+    return out;
+  }
+  function recordSig(matter,typeText,delta,dateStr){return matter+'||'+typeText+'||'+delta+'||'+String(dateStr||'').trim().slice(0,19);}
+  function handleImportFile(e){
+    var file=e.target.files&&e.target.files[0];if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(ev){
+      var parsed;try{parsed=parseBackupCSV(String(ev.target.result||''));}catch(err){toast('文件解析失败，请确认是本应用导出的 CSV');$('importFile').value='';return;}
+      if(!parsed.length){toast('未找到可导入的记录，请确认备份文件格式');$('importFile').value='';return;}
+      var existingCounts={};rows.forEach(function(r){var t=String(r['类型']||'');var sig=recordSig(String(r['事项']||''),t,Number(r['积分变动'])||0,String(r['日期']||''));existingCounts[sig]=(existingCounts[sig]||0)+1;});
+      var toImport=[],dup=0;
+      parsed.forEach(function(p){var sig=recordSig(p.matter,p.typeText,p.delta,p.date);if(existingCounts[sig]>0){existingCounts[sig]--;dup++;return;}toImport.push(p);});
+      if(!toImport.length){toast('备份中的记录都已存在，无需重复导入');$('importFile').value='';return;}
+      var msg='备份共解析 '+parsed.length+' 笔记录。\n将导入 '+toImport.length+' 笔';if(dup)msg+='，跳过重复 '+dup+' 笔';msg+='。\n\n确认导入到手机本地吗？（导入会累加积分）';
+      if(!confirm(msg)){$('importFile').value='';return;}
+      doImport(toImport);
+    };
+    reader.onerror=function(){toast('读取文件失败，请重试');$('importFile').value='';};
+    reader.readAsText(file,'UTF-8');
+  }
+  function doImport(list){
+    if(!db){toast('本地存储未就绪，暂不能导入');return;}
+    var i=0,ok=0,fail=0;
+    function next(){
+      if(i>=list.length){$('importFile').value='';toast('导入完成：成功 '+ok+' 笔'+(fail?('，失败 '+fail+' 笔'):''));loadData();return;}
+      var p=list[i++],typeId=mapTextToId[p.typeText];
+      var props={'事项':{text:p.matter},'类型':{select:typeId},'积分变动':{number:p.delta},'日期':{date:normalizeDate(p.date)}};
+      try{db.addRecord({databaseId:DATABASE_ID,properties:props}).then(function(){ok++;next();}).catch(function(){fail++;next();});}catch(e){fail++;next();}
+    }
+    next();
+  }
+  function normalizeDate(dateStr){
+    if(/^\d{4}-\d{2}-\d{2}$/.test(dateStr))return dateStr+'T12:00:00+08:00';
+    if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(dateStr))return dateStr+':00+08:00';
+    if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(dateStr))return dateStr.slice(0,19)+'+08:00';
+    return dateStr;
+  }
+  $('importBtn').addEventListener('click',function(){$('importFile').click();});
+  $('importFile').addEventListener('change',handleImportFile);
+
+  function deleteRow(r){
+    if(!confirm('确定删除「'+String(r['事项']||'')+'」这条记录吗？'))return;
+    try{db.deleteRecord({databaseId:DATABASE_ID,recordId:r._id}).then(function(){toast('已删除');loadData();}).catch(function(){toast('删除失败，请重试');});}catch(e){toast('删除失败，请重试');}
+  }
+
+  // 数据读写层
+  function loadData(){
+    if(!db){showErr('当前环境未检测到本地存储服务，请重启应用重试。');$('loading').style.display='none';return;}
+    try{
+      db.getSchema({databaseId:DATABASE_ID}).then(function(schema){
+        (schema.properties||[]).forEach(function(f){if(f.name==='类型'&&f.config&&f.config.options){f.config.options.forEach(function(o){mapTextToId[o.text]=o.id;});}});
+        ready=true;
+        return fetchCloudAll();
+      }).then(function(){loadCustomItems();}).catch(function(err){console.error('[database] 读取失败:',err);$('loading').style.display='none';showErr('本地数据读取失败，请稍后重试。');});
+    }catch(err){$('loading').style.display='none';showErr('本地数据服务暂时不可用，请稍后重试。');}
+  }
+  function fetchCloudAll(cursor,acc){
+    acc=acc||[];
+    return db.query({databaseId:DATABASE_ID,sorts:[{property:'日期',direction:'descending'}],pageSize:200,startCursor:cursor})
+      .then(function(res){
+        acc=acc.concat(res.results||[]);
+        if(res.hasMore&&res.nextCursor&&res.nextCursor!==cursor)return fetchCloudAll(res.nextCursor,acc);
+        rows=acc;render();
+      });
+  }
+
+  // 提交（防连点 + 透支提醒 + 真实时分 + 升级仪式）
+  $('fForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(submitting)return;
+    if(!ready){toast('正在初始化，请稍候');return;}
+    var mVal=$('matter').value.trim(),pVal=parseInt($('points').value,10);
+    if(!mVal){toast('请填写事项名称');$('matter').focus();return;}
+    if(!isFinite(pVal)||pVal<=0){toast('请填写大于 0 的整数分值');$('points').focus();return;}
+    var isGain=(mode==='gain');
+    if(!isGain&&!editId&&pVal>curBalance){ if(!confirm('当前可用仅 '+curBalance+' 分，扣除 '+pVal+' 分后将透支，确定继续吗？'))return; }
+    var dayPart=$('dateVal').value||dateOffsetStr(0);
+    var isoDate;
+    if(dayPart===dateOffsetStr(0)){ var now=new Date();isoDate=dayPart+'T'+pad2(now.getHours())+':'+pad2(now.getMinutes())+':'+pad2(now.getSeconds())+'+08:00'; }
+    else{ isoDate=dayPart+'T12:00:00+08:00'; }
+    var signed=isGain?pVal:-pVal,prevLv=curLevelIdx;
+    submitting=true;$('submitBtn').disabled=true;$('submitBtn').textContent='保存中…';
+    var props={'事项':{text:mVal},'类型':{select:mapTextToId[isGain?'加分':'兑换扣分']},'积分变动':{number:signed},'日期':{date:isoDate}};
+    function onSaved(){
+      $('formMask').classList.remove('open');submitting=false;$('submitBtn').disabled=false;
+      var wasEdit=!!editId;editId=null;clearDraft();
+      if(!wasEdit){ if(isGain){soundGain();celebrate();}else soundUse();flyScore(isGain,signed);toast(isGain?('加分成功 +'+pVal):('已兑换 −'+pVal)); }
+      else{ toast('已保存修改'); }
+      render();
+      if(!wasEdit&&isGain&&curLevelIdx>prevLv){ setTimeout(function(){openStarCard(STAR_LEVELS[curLevelIdx].name,true);},700); }
+    }
+    function onFail(err){console.error('[database] 保存失败:',err);submitting=false;$('submitBtn').disabled=false;toast('保存失败，请稍后重试');}
+    try{
+      var req;
+      if(editId&&db.updateRecord){
+        req=db.updateRecord({databaseId:DATABASE_ID,recordId:editId,properties:props});
+      }else{
+        req=db.addRecord({databaseId:DATABASE_ID,properties:props});
+      }
+      req.then(function(){return fetchCloudAll();}).then(onSaved).catch(onFail);
+    }catch(err){onFail(err);}
+  });
+
+  $('dateVal').value=dateOffsetStr(0);
+  loadData();
+})();
+</script>
+</body>
+</html>

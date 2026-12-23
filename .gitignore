@@ -1,0 +1,7 @@
+android/build_out/
+android/*.keystore
+android/*.jks
+*.apk
+!releases/*.apk
+*.idsig
+*.csv
