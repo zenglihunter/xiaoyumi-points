@@ -1,6 +1,6 @@
 (function () {
-  var RECORDS_DB = '31wBhRyyaBpk6OfqrGcvbG';
-  var CUSTOM_DB = 'ETrma91OSUmaet0yvdVEJg';
+  var RECORDS_DB = 'points_records';
+  var CUSTOM_DB = 'custom_items';
 
   var TYPE_OPTIONS = [
     { id: 'opt_gain', text: '加分' },
@@ -70,6 +70,20 @@
     return out;
   }
 
+  function compareDateValues(a, b) {
+    var sa = a == null ? '' : String(a).trim();
+    var sb = b == null ? '' : String(b).trim();
+    // Compare wall-clock YYYY-MM-DDTHH:MM:SS first so mixed legacy 'Z' and local offset
+    // timestamps stay consistent with what the UI renders, then break ties by epoch ms.
+    var wa = sa.slice(0, 19);
+    var wb = sb.slice(0, 19);
+    if (wa !== wb) return wa < wb ? -1 : 1;
+    var ta = Date.parse(sa);
+    var tb = Date.parse(sb);
+    if (isFinite(ta) && isFinite(tb) && ta !== tb) return ta < tb ? -1 : 1;
+    return sa < sb ? -1 : (sa > sb ? 1 : 0);
+  }
+
   function sortRows(rows, sorts) {
     var list = rows.slice();
     if (!Array.isArray(sorts) || !sorts.length) return list;
@@ -77,12 +91,50 @@
     var prop = s.property;
     var desc = s.direction === 'descending';
     list.sort(function (a, b) {
-      var va = a[prop] == null ? '' : String(a[prop]);
-      var vb = b[prop] == null ? '' : String(b[prop]);
-      if (va === vb) return 0;
-      return desc ? (va < vb ? 1 : -1) : (va > vb ? 1 : -1);
+      var cmp;
+      if (prop === '日期') {
+        cmp = compareDateValues(a[prop], b[prop]);
+      } else {
+        var va = a[prop] == null ? '' : String(a[prop]);
+        var vb = b[prop] == null ? '' : String(b[prop]);
+        cmp = va < vb ? -1 : (va > vb ? 1 : 0);
+      }
+      if (cmp === 0 && a._createdAt && b._createdAt) {
+        cmp = a._createdAt < b._createdAt ? -1 : (a._createdAt > b._createdAt ? 1 : 0);
+      }
+      return desc ? -cmp : cmp;
     });
     return list;
+  }
+
+  function readKv(key, fallback) {
+    try {
+      var raw = null;
+      if (window.AndroidBridge && typeof window.AndroidBridge.loadTable === 'function') {
+        raw = window.AndroidBridge.loadTable(String(key));
+      } else {
+        raw = localStorage.getItem(storageKey(key));
+      }
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return parsed;
+      }
+    } catch (e) {}
+    return fallback;
+  }
+
+  function writeKv(key, obj) {
+    var json = JSON.stringify(obj || {});
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveTable === 'function') {
+      return !!window.AndroidBridge.saveTable(String(key), json);
+    }
+    try {
+      localStorage.setItem(storageKey(key), json);
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   var database = {
@@ -140,6 +192,43 @@
       }
     },
 
+    restoreRecord: function (params) {
+      try {
+        var dbId = params && params.databaseId;
+        var record = params && params.record;
+        if (!record || typeof record !== 'object') {
+          return Promise.reject(new Error('无效记录'));
+        }
+        var rows = readRows(dbId);
+        var copy = Object.assign({}, record);
+        if (!copy._id) copy._id = genId();
+        // Avoid duplicating if the same _id somehow already exists
+        rows = rows.filter(function (r) { return r._id !== copy._id; });
+        rows.push(copy);
+        writeRows(dbId, rows);
+        return Promise.resolve(copy);
+      } catch (e) {
+        return Promise.reject(e);
+      }
+    },
+
+    replaceAll: function (params) {
+      try {
+        var dbId = params && params.databaseId;
+        var list = Array.isArray(params && params.records) ? params.records : [];
+        var clean = list.map(function (r) {
+          var copy = Object.assign({}, r);
+          if (!copy._id) copy._id = genId();
+          if (!copy._createdAt) copy._createdAt = new Date().toISOString();
+          return copy;
+        });
+        writeRows(dbId, clean);
+        return Promise.resolve({ count: clean.length });
+      } catch (e) {
+        return Promise.reject(e);
+      }
+    },
+
     updateRecord: function (params) {
       try {
         var dbId = params && params.databaseId;
@@ -176,11 +265,11 @@
       } catch (e) {
         return Promise.reject(e);
       }
-    }
+    },
+
+    readKv: readKv,
+    writeKv: writeKv
   };
 
-  window.__SMART_PAGE__ = {
-    database: database,
-    isLocalApp: true
-  };
+  window.LocalDB = database;
 })();

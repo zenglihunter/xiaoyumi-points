@@ -35,15 +35,21 @@ import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
 
-    private static final int REQ_IMPORT_CSV = 1001;
-    private static final int REQ_EXPORT_CSV = 1002;
+    private static final int REQ_PICK_FILE = 1001;
+    private static final int REQ_EXPORT_FILE = 1002;
     private static final String PREFS_NAME = "xiaoyumi_prefs";
     private static final String KEY_IS_LIGHT = "is_light_theme";
+
+    // Legacy WorkBuddy table IDs kept solely for one-time copy migration so upgrades preserve data.
+    private static final String LEGACY_RECORDS_DB = "31wBhRyyaBpk6OfqrGcvbG";
+    private static final String LEGACY_CUSTOM_DB = "ETrma91OSUmaet0yvdVEJg";
+    private static final String NEW_RECORDS_DB = "points_records";
+    private static final String NEW_CUSTOM_DB = "custom_items";
 
     private FrameLayout rootLayout;
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
-    private String pendingCsvContent;
+    private String pendingExportContent;
 
     private volatile int safeTopDp = 0;
     private volatile int safeBottomDp = 0;
@@ -55,6 +61,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        migrateLegacyTableIfNeeded(LEGACY_RECORDS_DB, NEW_RECORDS_DB);
+        migrateLegacyTableIfNeeded(LEGACY_CUSTOM_DB, NEW_CUSTOM_DB);
 
         SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         boolean initialLight = prefs.getBoolean(KEY_IS_LIGHT, false);
@@ -198,24 +207,32 @@ public class MainActivity extends Activity {
                 filePathCallback = callback;
 
                 boolean isImage = false;
+                boolean isJson = false;
                 if (params != null && params.getAcceptTypes() != null) {
                     for (String type : params.getAcceptTypes()) {
-                        if (type != null && type.toLowerCase().contains("image")) {
+                        if (type == null) continue;
+                        String low = type.toLowerCase();
+                        if (low.contains("image")) {
                             isImage = true;
                             break;
+                        }
+                        if (low.contains("json")) {
+                            isJson = true;
                         }
                     }
                 }
 
-                // For CSV, use */* without narrow EXTRA_MIME_TYPES so files labeled as
-                // application/octet-stream remain selectable across all Android ROMs.
+                // For CSV/JSON, use */* so files labeled as application/octet-stream
+                // remain selectable across all Android ROMs.
                 // For avatars, use image/* so the system photo picker opens directly.
                 Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType(isImage ? "image/*" : "*/*");
-                String chooserTitle = isImage ? "选择宝贝头像图片" : "选择备份 CSV 文件";
+                String chooserTitle = isImage
+                        ? "选择宝贝头像图片"
+                        : (isJson ? "选择完整备份 JSON 文件" : "选择备份 CSV 文件");
                 try {
-                    startActivityForResult(Intent.createChooser(intent, chooserTitle), REQ_IMPORT_CSV);
+                    startActivityForResult(Intent.createChooser(intent, chooserTitle), REQ_PICK_FILE);
                     return true;
                 } catch (Exception e) {
                     filePathCallback = null;
@@ -229,6 +246,30 @@ public class MainActivity extends Activity {
             webView.restoreState(savedInstanceState);
         } else {
             webView.loadUrl("file:///android_asset/www/index.html");
+        }
+    }
+
+    // Copy legacy JSON table file once to the new clean table name without deleting
+    // the original file, preserving upgrade safety and rollback compatibility.
+    private void migrateLegacyTableIfNeeded(String oldId, String newId) {
+        File oldFile = tableFile(oldId);
+        File newFile = tableFile(newId);
+        if (newFile.exists() || !oldFile.exists()) {
+            return;
+        }
+        File tmp = new File(getFilesDir(), newFile.getName() + ".tmp");
+        try (FileInputStream in = new FileInputStream(oldFile);
+             FileOutputStream out = new FileOutputStream(tmp)) {
+            byte[] buf = new byte[4096];
+            int len;
+            while ((len = in.read(buf)) != -1) {
+                out.write(buf, 0, len);
+            }
+            out.flush();
+            out.getFD().sync();
+            tmp.renameTo(newFile);
+        } catch (Exception ignored) {
+            // Keep running cleanly; legacy file remains intact.
         }
     }
 
@@ -301,6 +342,22 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (webView != null && pageLoaded) {
+            webView.evaluateJavascript(
+                    "window.__handleBackPress?window.__handleBackPress():false",
+                    value -> {
+                        if ("true".equals(value)) {
+                            return;
+                        }
+                        if (webView != null && webView.canGoBack()) {
+                            webView.goBack();
+                        } else if (!isFinishing() && !isDestroyed()) {
+                            finish();
+                        }
+                    }
+            );
+            return;
+        }
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
         } else {
@@ -312,7 +369,7 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == REQ_IMPORT_CSV) {
+        if (requestCode == REQ_PICK_FILE) {
             if (filePathCallback == null) {
                 return;
             }
@@ -325,12 +382,12 @@ public class MainActivity extends Activity {
             return;
         }
 
-        if (requestCode == REQ_EXPORT_CSV) {
-            if (resultCode == RESULT_OK && data != null && data.getData() != null && pendingCsvContent != null) {
+        if (requestCode == REQ_EXPORT_FILE) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null && pendingExportContent != null) {
                 Uri uri = data.getData();
                 try (OutputStream out = getContentResolver().openOutputStream(uri)) {
                     if (out != null) {
-                        out.write(pendingCsvContent.getBytes(StandardCharsets.UTF_8));
+                        out.write(pendingExportContent.getBytes(StandardCharsets.UTF_8));
                         out.flush();
                         Toast.makeText(this, "备份文件已保存", Toast.LENGTH_SHORT).show();
                     }
@@ -338,7 +395,7 @@ public class MainActivity extends Activity {
                     Toast.makeText(this, "保存失败：" + e.getMessage(), Toast.LENGTH_LONG).show();
                 }
             }
-            pendingCsvContent = null;
+            pendingExportContent = null;
         }
     }
 
@@ -412,21 +469,27 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void saveCsv(final String filename, final String content) {
+        public void saveFile(final String filename, final String content, final String mimeType) {
             runOnUiThread(() -> {
-                pendingCsvContent = content == null ? "" : content;
+                pendingExportContent = content == null ? "" : content;
+                String safeMime = (mimeType == null || mimeType.isEmpty()) ? "application/octet-stream" : mimeType;
+                String safeTitle = (filename == null || filename.isEmpty()) ? "xiaoyumi_backup" : filename;
                 Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
-                intent.setType("text/csv");
-                intent.putExtra(Intent.EXTRA_TITLE,
-                        (filename == null || filename.isEmpty()) ? "小玉米的积分_备份.csv" : filename);
+                intent.setType(safeMime);
+                intent.putExtra(Intent.EXTRA_TITLE, safeTitle);
                 try {
-                    startActivityForResult(intent, REQ_EXPORT_CSV);
+                    startActivityForResult(intent, REQ_EXPORT_FILE);
                 } catch (Exception e) {
-                    pendingCsvContent = null;
+                    pendingExportContent = null;
                     Toast.makeText(MainActivity.this, "无法打开保存对话框", Toast.LENGTH_SHORT).show();
                 }
             });
+        }
+
+        @JavascriptInterface
+        public void saveCsv(final String filename, final String content) {
+            saveFile(filename, content, "text/csv");
         }
     }
 }
