@@ -1,0 +1,79 @@
+个人免费与非商业使用许可（Personal & Non-Commercial License）
+
+Copyright (c) 2026 zenglihunter
+项目地址 / Repository: https://github.com/zenglihunter/xiaoyumi-points
+
+本许可适用于本仓库中的所有源代码、预编译安装包（APK）、文档及原创图标与界面资源
+（不包括单独声明归属的第三方素材）。
+
+======================================================================
+中文说明
+======================================================================
+
+本仓库属于“源码公开、非商业免费使用”许可（Source-Available / Non-Commercial），
+并非允许商业转售的 OSI 开放源代码协议。
+
+一、允许的行为
+1. 个人、家庭及非营利教育场景下，免费下载、安装、使用、学习及修改本软件与源代码。
+2. 在不收取任何费用、保留原始版权声明、本 LICENSE 文件及原仓库链接的前提下，
+   进行非商业性质的分享或二次开发（如基于本项目做个人学习或无偿分享）。
+
+二、禁止的行为（未经作者书面授权）
+1. 禁止任何形式的商业使用、打包售卖或付费分发，包括但不限于：
+   - 将本项目的预编译 APK、源代码、修改版或换皮打包版在闲鱼、淘宝、拼多多、
+     微信群、付费网盘、知识付费平台或其他任何渠道收费出售；
+   - 通过植入广告、付费解锁、订阅或捆绑收费软件等方式变现；
+   - 未经授权将本项目上传至商业应用商店进行盈利性发布。
+2. 禁止删除、篡改或隐藏本许可文件、原始版权声明及仓库来源信息。
+3. 禁止冒充原作者身份，或暗示衍生/定制版本由原作者官方发布或背书。
+
+三、授权与合作
+如需商业授权、定制开发或批量部署授权，请通过 GitHub 仓库 Issue 联系版权所有者：
+https://github.com/zenglihunter/xiaoyumi-points/issues
+
+四、免责声明
+本软件按“原样（AS IS）”提供，不提供任何明示或暗示的担保（包括但不限于适销性、
+特定用途适用性及无侵权担保）。在任何情况下，作者或版权所有者均不对因使用或无法
+使用本软件而产生的任何直接或间接损失（包括本地数据丢失）承担责任。请用户定期
+自行导出备份数据。
+
+======================================================================
+English Summary
+======================================================================
+
+This repository is made available under a Source-Available, Personal &
+Non-Commercial License (not an OSI-approved open-source license).
+
+1. Permitted Uses:
+   - You may freely download, install, use, study, copy, and modify the
+     software and source code for personal, family, or non-commercial
+     educational purposes.
+   - Non-commercial redistribution is permitted only if it is free of
+     charge and retains this LICENSE file, the copyright notice above,
+     and attribution with a link to the original repository.
+
+2. Prohibited Uses (without prior written permission from the author):
+   - Any commercial use, sale, resale, or paid redistribution of the
+     prebuilt APK, source code, or derivative/repackaged versions on
+     any platform (including e-commerce/secondhand marketplaces such as
+     Xianyu, Taobao, Pinduoduo, paid download sites, or paid groups).
+   - Monetizing via ads, paid unlocks, subscriptions, or paid bundling.
+   - Publishing to app stores for profit without authorization.
+   - Removing or altering copyright notices, attribution, or this
+     LICENSE, or falsely representing official authorship/endorsement.
+
+3. Commercial Licensing:
+   For commercial use or custom licensing inquiries, please contact the
+   copyright holder via GitHub Issues:
+   https://github.com/zenglihunter/xiaoyumi-points/issues
+
+4. Disclaimer of Warranty & Limitation of Liability:
+   THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+   NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDER
+   BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY (INCLUDING LOSS
+   OF LOCAL DATA) ARISING FROM THE USE OF THIS SOFTWARE.
+
+In case of any discrepancy between the Chinese and English versions,
+the Chinese version shall prevail.
