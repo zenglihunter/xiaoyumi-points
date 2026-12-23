@@ -1,6 +1,40 @@
-# 小玉米的积分 · 星际银行（Android 离线版）
+<p align="center">
+  <img src="docs/app-icon.png" alt="小玉米积分图标" width="96" />
+</p>
 
-一个面向儿童与家庭的**纯离线、本地存储**积分激励 Android 应用。孩子完成习惯打卡可获得积分并点亮 22 颗星球图鉴，兑换奖励时扣除积分，所有数据仅保存在手机本地，**不申请任何网络权限**。
+<h1 align="center">小玉米的积分 · 星际银行</h1>
+
+<p align="center">
+  一个面向儿童与家庭的<strong>纯离线、本地存储</strong>积分激励 Android 应用。<br/>
+  完成习惯打卡点亮 22 颗星球图鉴，所有数据仅保存在手机本地，<strong>不申请任何网络权限</strong>。
+</p>
+
+---
+
+## 界面预览
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/01-home-atlas.jpg" alt="首页主卡与宇宙图鉴" width="260" /><br/>
+      <sub><b>首页主卡 &amp; 宇宙图鉴</b>（22 级星球点亮）</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/02-trend-details.jpg" alt="近8周趋势与积分明细" width="260" /><br/>
+      <sub><b>近 8 周趋势 &amp; 积分明细</b>（按天分组与筛选）</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/03-ranking.jpg" alt="项目累计榜" width="260" /><br/>
+      <sub><b>项目累计榜</b>（加分 / 兑换次数与总分排行）</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/04-add-record.jpg" alt="记一笔积分底部抽屉" width="260" /><br/>
+      <sub><b>记一笔抽屉</b>（常用项 / 分值胶囊 / 快捷日期）</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -113,6 +147,9 @@ KEY_PASS="your_key_pass" \
 │           ├── drawable-nodpi/                        # 自适应图标背景与透明前景
 │           ├── mipmap-{m,h,xh,xxh,xxxh}dpi/           # 兼容旧版 Android 的多分辨率桌面图标
 │           └── values/                                # 应用名称与透明系统栏主题配置
+├── docs/
+│   ├── app-icon.png                                   # README 展示用圆角图标
+│   └── screenshots/                                   # 应用实机界面截图
 ├── releases/
 │   └── xiaoyumi-points-v1.0.2.apk                     # 已签名的离线安装包
 └── README.md
