@@ -197,13 +197,25 @@ public class MainActivity extends Activity {
                 }
                 filePathCallback = callback;
 
-                // Use */* without narrow EXTRA_MIME_TYPES so CSV files labeled as
+                boolean isImage = false;
+                if (params != null && params.getAcceptTypes() != null) {
+                    for (String type : params.getAcceptTypes()) {
+                        if (type != null && type.toLowerCase().contains("image")) {
+                            isImage = true;
+                            break;
+                        }
+                    }
+                }
+
+                // For CSV, use */* without narrow EXTRA_MIME_TYPES so files labeled as
                 // application/octet-stream remain selectable across all Android ROMs.
+                // For avatars, use image/* so the system photo picker opens directly.
                 Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
-                intent.setType("*/*");
+                intent.setType(isImage ? "image/*" : "*/*");
+                String chooserTitle = isImage ? "选择宝贝头像图片" : "选择备份 CSV 文件";
                 try {
-                    startActivityForResult(Intent.createChooser(intent, "选择备份 CSV 文件"), REQ_IMPORT_CSV);
+                    startActivityForResult(Intent.createChooser(intent, chooserTitle), REQ_IMPORT_CSV);
                     return true;
                 } catch (Exception e) {
                     filePathCallback = null;
