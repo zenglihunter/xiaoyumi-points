@@ -12,8 +12,8 @@ SDK="${ANDROID_HOME:-/opt/android-sdk}"
 BUILD_TOOLS="${ANDROID_BUILD_TOOLS:-$SDK/build-tools/35.0.0}"
 PLATFORM="${ANDROID_PLATFORM:-$SDK/platforms/android-35/android.jar}"
 
-VERSION_CODE="${VERSION_CODE:-44}"
-VERSION_NAME="${VERSION_NAME:-1.0.4}"
+VERSION_CODE="${VERSION_CODE:-45}"
+VERSION_NAME="${VERSION_NAME:-1.0.5}"
 
 KEYSTORE="${KEYSTORE_PATH:-$ROOT_DIR/android/debug.keystore}"
 KS_PASS="${KEYSTORE_PASS:-android}"
@@ -33,6 +33,7 @@ echo "2) Linking resources and assets..."
   -I "$PLATFORM" \
   --manifest "$APP_DIR/src/main/AndroidManifest.xml" \
   -A "$APP_DIR/src/main/assets" \
+  -0 mp3 \
   --min-sdk-version 24 \
   --target-sdk-version 35 \
   --version-code "$VERSION_CODE" \

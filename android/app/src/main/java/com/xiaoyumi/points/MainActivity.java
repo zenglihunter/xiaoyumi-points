@@ -5,8 +5,11 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -32,6 +35,8 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
 
@@ -56,6 +61,10 @@ public class MainActivity extends Activity {
     private volatile int safeLeftDp = 0;
     private volatile int safeRightDp = 0;
     private volatile boolean pageLoaded = false;
+
+    private MediaPlayer activeMediaPlayer;
+    private final Object audioLock = new Object();
+    private final ExecutorService audioExecutor = Executors.newSingleThreadExecutor();
 
     @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
     @Override
@@ -400,12 +409,97 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        stopActiveAudio();
+        super.onPause();
+    }
+
+    @Override
     protected void onDestroy() {
+        stopActiveAudio();
+        audioExecutor.shutdownNow();
         if (webView != null) {
             webView.destroy();
             webView = null;
         }
         super.onDestroy();
+    }
+
+    private void stopActiveAudio() {
+        synchronized (audioLock) {
+            if (activeMediaPlayer != null) {
+                try {
+                    if (activeMediaPlayer.isPlaying()) {
+                        activeMediaPlayer.stop();
+                    }
+                } catch (Exception ignored) {
+                }
+                try {
+                    activeMediaPlayer.reset();
+                } catch (Exception ignored) {
+                }
+                try {
+                    activeMediaPlayer.release();
+                } catch (Exception ignored) {
+                }
+                activeMediaPlayer = null;
+            }
+        }
+    }
+
+    private void playBundledAudio(String fileName) {
+        if (fileName == null || !fileName.matches("^[a-zA-Z0-9_-]+\\.mp3$")) {
+            return;
+        }
+        synchronized (audioLock) {
+            stopActiveAudio();
+            MediaPlayer mp = null;
+            try (AssetFileDescriptor afd = getAssets().openFd("www/assets/audio/" + fileName)) {
+                mp = new MediaPlayer();
+                mp.setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build());
+                mp.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
+                final MediaPlayer current = mp;
+                mp.setOnCompletionListener(player -> {
+                    synchronized (audioLock) {
+                        if (activeMediaPlayer == current) {
+                            activeMediaPlayer = null;
+                        }
+                    }
+                    try {
+                        player.release();
+                    } catch (Exception ignored) {
+                    }
+                });
+                mp.setOnErrorListener((player, what, extra) -> {
+                    synchronized (audioLock) {
+                        if (activeMediaPlayer == current) {
+                            activeMediaPlayer = null;
+                        }
+                    }
+                    try {
+                        player.release();
+                    } catch (Exception ignored) {
+                    }
+                    return true;
+                });
+                mp.prepare();
+                activeMediaPlayer = mp;
+                mp.start();
+            } catch (Exception ignored) {
+                if (mp != null) {
+                    if (activeMediaPlayer == mp) {
+                        activeMediaPlayer = null;
+                    }
+                    try {
+                        mp.release();
+                    } catch (Exception ignored2) {
+                    }
+                }
+            }
+        }
     }
 
     private File tableFile(String dbId) {
@@ -490,6 +584,19 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void saveCsv(final String filename, final String content) {
             saveFile(filename, content, "text/csv");
+        }
+
+        @JavascriptInterface
+        public void playAssetAudio(final String fileName) {
+            try {
+                audioExecutor.execute(() -> playBundledAudio(fileName));
+            } catch (Exception ignored) {
+            }
+        }
+
+        @JavascriptInterface
+        public void stopAssetAudio() {
+            stopActiveAudio();
         }
     }
 }

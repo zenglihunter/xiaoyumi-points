@@ -375,6 +375,18 @@
   .switch-btn::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.2);}
   .switch-btn.on{background:var(--gain);}
   .switch-btn.on::after{transform:translateX(20px);}
+  .sound-sub{background:var(--manage-bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:2px 0 8px;transition:opacity .2s;}
+  .sound-sub.muted-block{opacity:.48;}
+  .sound-group{margin-bottom:10px;}
+  .sound-group:last-of-type{margin-bottom:10px;}
+  .sound-label{font-size:11px;font-weight:700;color:var(--sub);margin-bottom:6px;}
+  .opt-pills{display:flex;flex-wrap:wrap;gap:6px;}
+  .opt-pill{border:1.5px solid var(--line);background:var(--chip-bg);color:var(--ink);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;}
+  .opt-pill.active{border-color:var(--gold);background:rgba(255,190,59,.18);color:var(--ink);box-shadow:0 2px 8px rgba(255,190,59,.2);}
+  .opt-pill:active{transform:scale(.96);}
+  .sound-lines{font-size:11px;color:var(--sub);line-height:1.55;margin-top:6px;padding:6px 9px;border-radius:9px;background:var(--pill-bg);}
+  .voice-preview-row{display:flex;gap:8px;}
+  .voice-preview-row button{flex:1;padding:7px 10px;font-size:12px;}
 
   /* 备份与恢复弹窗 */
   .backup-card{background:var(--manage-bg);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px;}
@@ -608,10 +620,45 @@
     <div class="setting-section">
       <div class="setting-row">
         <div class="setting-meta">
-          <div class="setting-name">加分与兑换音效</div>
-          <div class="setting-desc">晚上补记或静音场景可随时关闭</div>
+          <div class="setting-name">声音总开关（音效与语音）</div>
+          <div class="setting-desc">晚上补记或静音场景可一键关闭</div>
         </div>
-        <button class="switch-btn on" id="soundSwitch" type="button" aria-label="开关音效"></button>
+        <button class="switch-btn on" id="soundSwitch" type="button" aria-label="开关声音"></button>
+      </div>
+      <div class="sound-sub" id="soundSubPanel">
+        <div class="sound-group">
+          <div class="sound-label">提示音效风格（点击即试听）</div>
+          <div class="opt-pills" id="sfxStylePills">
+            <button class="opt-pill" data-sfx="classic" type="button">✨ 经典星光</button>
+            <button class="opt-pill" data-sfx="coin" type="button">🪙 游戏金币</button>
+            <button class="opt-pill" data-sfx="musicbox" type="button">🔔 梦幻八音盒</button>
+            <button class="opt-pill" data-sfx="off" type="button">🔕 无提示音</button>
+          </div>
+        </div>
+        <div class="sound-group">
+          <div class="sound-label">卡通语音鼓励</div>
+          <div class="opt-pills" id="voiceModePills">
+            <button class="opt-pill" data-vmode="both" type="button">加分 + 兑换</button>
+            <button class="opt-pill" data-vmode="gain" type="button">仅加分</button>
+            <button class="opt-pill" data-vmode="use" type="button">仅兑换</button>
+            <button class="opt-pill" data-vmode="off" type="button">关闭语音</button>
+          </div>
+        </div>
+        <div class="sound-group" id="voicePackGroup">
+          <div class="sound-label">卡通音色</div>
+          <div class="opt-pills" id="voicePackPills">
+            <button class="opt-pill" data-vpack="cute" type="button">🎀 萌萌小精灵</button>
+            <button class="opt-pill" data-vpack="boy" type="button">🚀 元气小伙伴</button>
+          </div>
+          <div class="sound-lines">
+            加分：「真棒！离下一颗星球又近一步啦！」<br>
+            兑换：「用自己努力换来的奖励，最开心啦！」
+          </div>
+        </div>
+        <div class="voice-preview-row">
+          <button class="profile-btn" id="previewGainSoundBtn" type="button">▶ 试听加分</button>
+          <button class="profile-btn" id="previewUseSoundBtn" type="button">▶ 试听兑换</button>
+        </div>
       </div>
       <div class="setting-row">
         <div class="setting-meta">
@@ -636,7 +683,7 @@
     <div class="sheet-head"><h3>💾 备份与恢复</h3><button class="close-x" id="backupClose" type="button">✕</button></div>
     <div class="backup-card">
       <h4>完整备份（JSON，推荐换机使用）</h4>
-      <p>一次性打包<b>全部积分记录 + 自定义快捷项 + 隐藏内置项 + 宝贝头像与名称 + 音效设置</b>（不含家长锁密码，避免换机忘密码锁定）。</p>
+      <p>一次性打包<b>全部积分记录 + 自定义快捷项 + 隐藏内置项 + 宝贝头像与名称 + 音效与语音设置</b>（不含家长锁密码，避免换机忘密码锁定）。</p>
       <div class="backup-actions">
         <button class="profile-btn primary" id="exportJsonBtn" type="button">📦 导出完整备份</button>
         <button class="profile-btn" id="importJsonBtn" type="button">📂 导入完整备份</button>
@@ -913,9 +960,15 @@
     if(box&&SLOGANS.length) box.textContent=SLOGANS[Math.floor(Math.random()*SLOGANS.length)];
   })();
 
-  /* ===== 设置持久化（音效、家长锁） ===== */
+  /* ===== 设置持久化（音效、语音、家长锁） ===== */
+  var SFX_STYLES = ['classic', 'coin', 'musicbox', 'off'];
+  var VOICE_MODES = ['both', 'gain', 'use', 'off'];
+  var VOICE_PACKS = ['cute', 'boy'];
   var settings = db && db.readKv ? db.readKv(SETTINGS_DB, {}) : {};
   if (typeof settings.soundEnabled !== 'boolean') settings.soundEnabled = true;
+  if (SFX_STYLES.indexOf(settings.sfxStyle) < 0) settings.sfxStyle = 'classic';
+  if (VOICE_MODES.indexOf(settings.voiceMode) < 0) settings.voiceMode = 'both';
+  if (VOICE_PACKS.indexOf(settings.voicePack) < 0) settings.voicePack = 'cute';
   if (typeof settings.pinEnabled !== 'boolean') settings.pinEnabled = false;
   if (typeof settings.pinHash !== 'string') settings.pinHash = '';
   if (typeof settings.pinHint !== 'string') settings.pinHint = '';
@@ -952,23 +1005,95 @@
     applyTheme(cur==='light'?'dark':'light');
   });
 
-  /* ===== 音效与静音开关 ===== */
+  /* ===== 音效与卡通语音鼓励 ===== */
+  var VOICE_FILES = {
+    cute: { gain: 'voice_cute_gain.mp3', use: 'voice_cute_use.mp3' },
+    boy:  { gain: 'voice_boy_gain.mp3',  use: 'voice_boy_use.mp3' }
+  };
+  var voiceTimer = null;
+  var webVoiceAudio = null;
+
+  function stopVoice(){
+    if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
+    try {
+      if (window.AndroidBridge && typeof window.AndroidBridge.stopAssetAudio === 'function') {
+        window.AndroidBridge.stopAssetAudio();
+      }
+    } catch (e) {}
+    if (webVoiceAudio) {
+      try { webVoiceAudio.pause(); webVoiceAudio.currentTime = 0; } catch (e) {}
+      webVoiceAudio = null;
+    }
+  }
+
+  function shouldPlayVoice(kind){
+    if (!settings.soundEnabled) return false;
+    var m = settings.voiceMode;
+    return m === 'both' || m === kind;
+  }
+
+  function playVoiceClip(kind, delayMs){
+    if (!shouldPlayVoice(kind)) return;
+    var pack = VOICE_FILES[settings.voicePack] || VOICE_FILES.cute;
+    var file = pack[kind];
+    if (!file) return;
+    stopVoice();
+    function trigger(){
+      voiceTimer = null;
+      if (!shouldPlayVoice(kind)) return;
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.playAssetAudio === 'function') {
+          window.AndroidBridge.playAssetAudio(file);
+          return;
+        }
+      } catch (e) {}
+      try {
+        var a = new Audio('assets/audio/' + file);
+        webVoiceAudio = a;
+        a.play().catch(function(){});
+      } catch (e) {}
+    }
+    var wait = Number(delayMs) || 0;
+    if (wait > 0) {
+      voiceTimer = setTimeout(trigger, wait);
+    } else {
+      trigger();
+    }
+  }
+
+  function syncPillActive(containerId, attr, val){
+    var box = $(containerId);
+    if (!box) return;
+    var btns = box.querySelectorAll('button[' + attr + ']');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute(attr) === val);
+    }
+  }
+
   function syncSoundUi(){
     var on = !!settings.soundEnabled;
     var sb = $('soundBtn');
     if (sb) {
       sb.textContent = on ? '🔊' : '🔇';
-      sb.title = on ? '关闭音效' : '开启音效';
+      sb.title = on ? '关闭音效与语音' : '开启音效与语音';
       sb.classList.toggle('muted', !on);
     }
     var sw = $('soundSwitch');
     if (sw) sw.classList.toggle('on', on);
+    var panel = $('soundSubPanel');
+    if (panel) panel.classList.toggle('muted-block', !on);
+    syncPillActive('sfxStylePills', 'data-sfx', settings.sfxStyle);
+    syncPillActive('voiceModePills', 'data-vmode', settings.voiceMode);
+    syncPillActive('voicePackPills', 'data-vpack', settings.voicePack);
+    var vpg = $('voicePackGroup');
+    if (vpg) vpg.style.opacity = settings.voiceMode === 'off' ? '0.45' : '1';
   }
   function toggleSound(){
     settings.soundEnabled = !settings.soundEnabled;
+    if (!settings.soundEnabled) stopVoice();
     saveSettings();
     syncSoundUi();
-    toast(settings.soundEnabled ? '已开启音效' : '已切换为静音模式', 1600);
+    toast(settings.soundEnabled ? '已开启声音（音效与语音）' : '已切换为静音模式', 1600);
   }
   syncSoundUi();
   $('soundBtn').addEventListener('click', toggleSound);
@@ -990,8 +1115,90 @@
       osc.start(audioCtx.currentTime+start);osc.stop(audioCtx.currentTime+start+dur+0.03);
     }catch(e){}
   }
-  function soundGain(){ playTone(523.25,0,.15,'sine',.18);playTone(659.25,.1,.15,'sine',.18);playTone(783.99,.2,.16,'sine',.18);playTone(1046.5,.3,.3,'sine',.2); }
-  function soundUse(){ playTone(880,0,.16,'triangle',.15);playTone(622.25,.14,.28,'triangle',.15); }
+
+  function playSfx(kind){
+    if (!settings.soundEnabled) return 0;
+    var style = settings.sfxStyle || 'classic';
+    if (style === 'off') return 0;
+    if (style === 'coin') {
+      if (kind === 'gain') {
+        playTone(987.77, 0, 0.09, 'square', 0.08);
+        playTone(987.77, 0, 0.11, 'triangle', 0.10);
+        playTone(1318.51, 0.08, 0.24, 'square', 0.07);
+        playTone(1318.51, 0.08, 0.28, 'triangle', 0.12);
+        return 240;
+      }
+      playTone(783.99, 0, 0.10, 'triangle', 0.13);
+      playTone(987.77, 0.08, 0.10, 'triangle', 0.12);
+      playTone(1174.66, 0.16, 0.22, 'triangle', 0.13);
+      return 250;
+    }
+    if (style === 'musicbox') {
+      if (kind === 'gain') {
+        playTone(1046.50, 0, 0.26, 'sine', 0.13);
+        playTone(1318.51, 0.08, 0.28, 'sine', 0.12);
+        playTone(1567.98, 0.16, 0.30, 'sine', 0.12);
+        playTone(2093.00, 0.24, 0.42, 'sine', 0.13);
+        return 280;
+      }
+      playTone(1760.00, 0, 0.26, 'sine', 0.11);
+      playTone(1318.51, 0.10, 0.28, 'sine', 0.11);
+      playTone(1046.50, 0.20, 0.38, 'sine', 0.12);
+      return 260;
+    }
+    // classic
+    if (kind === 'gain') {
+      playTone(523.25, 0, .15, 'sine', .18);
+      playTone(659.25, .1, .15, 'sine', .18);
+      playTone(783.99, .2, .16, 'sine', .18);
+      playTone(1046.5, .3, .3, 'sine', .2);
+      return 260;
+    }
+    playTone(880, 0, .16, 'triangle', .15);
+    playTone(622.25, .14, .28, 'triangle', .15);
+    return 220;
+  }
+
+  function soundGain(){ var d = playSfx('gain'); playVoiceClip('gain', d); }
+  function soundUse(){ var d = playSfx('use'); playVoiceClip('use', d); }
+
+  function bindPillGroup(containerId, attr, settingKey, onPick){
+    var box = $(containerId);
+    if (!box) return;
+    box.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('button[' + attr + ']') : null;
+      if (!btn || !box.contains(btn)) return;
+      var val = btn.getAttribute(attr);
+      if (!val) return;
+      settings[settingKey] = val;
+      saveSettings();
+      syncSoundUi();
+      if (onPick) onPick(val);
+    });
+  }
+  bindPillGroup('sfxStylePills', 'data-sfx', 'sfxStyle', function(val){
+    if (settings.soundEnabled && val !== 'off') playSfx('gain');
+  });
+  bindPillGroup('voiceModePills', 'data-vmode', 'voiceMode', function(val){
+    if (val === 'off') { stopVoice(); return; }
+    if (settings.soundEnabled) playVoiceClip(val === 'use' ? 'use' : 'gain', 0);
+  });
+  bindPillGroup('voicePackPills', 'data-vpack', 'voicePack', function(){
+    if (settings.soundEnabled && settings.voiceMode !== 'off') {
+      playVoiceClip(settings.voiceMode === 'use' ? 'use' : 'gain', 0);
+    }
+  });
+  var pgBtn = $('previewGainSoundBtn');
+  if (pgBtn) pgBtn.addEventListener('click', function(){
+    if (!settings.soundEnabled) { toast('当前已静音，请先打开声音总开关', 1800); return; }
+    soundGain();
+  });
+  var puBtn = $('previewUseSoundBtn');
+  if (puBtn) puBtn.addEventListener('click', function(){
+    if (!settings.soundEnabled) { toast('当前已静音，请先打开声音总开关', 1800); return; }
+    soundUse();
+  });
+
   function celebrate(){ var icons=['★','✦','✧','●'];for(var i=0;i<18;i++){var p=document.createElement('span');p.className='particle';p.textContent=icons[i%icons.length];p.style.left=(Math.random()*94+2)+'vw';p.style.fontSize=(13+Math.floor(Math.random()*14))+'px';p.style.color=['#ffd166','#ff8f1f','#34d399','#818cf8'][i%4];p.style.setProperty('--dur',(1.5+Math.random()*1.2)+'s');p.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(p);setTimeout((function(n){return function(){if(n.parentNode)n.parentNode.removeChild(n);};})(p),3200);} }
   function flyScore(isGain,amount){ var el=document.createElement('div');el.className='score-fly '+(isGain?'gain':'use');el.textContent=(isGain?'+':'−')+Math.abs(amount);document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},1350); }
 
@@ -1955,6 +2162,9 @@
         profile: { title: getProfileTitle(), avatar: profile.avatar || '' },
         settings: {
           soundEnabled: !!settings.soundEnabled,
+          sfxStyle: settings.sfxStyle,
+          voiceMode: settings.voiceMode,
+          voicePack: settings.voicePack,
           theme: document.documentElement.getAttribute('data-theme') || 'dark'
         }
       };
@@ -1992,8 +2202,14 @@
         ]).then(function(){
           if (hasProf) { profile = sanitizeProfile(data.profile); writeProfile(profile); applyProfile(); }
           if (data.settings && typeof data.settings === 'object') {
-            if (typeof data.settings.soundEnabled === 'boolean') { settings.soundEnabled = data.settings.soundEnabled; saveSettings(); syncSoundUi(); }
-            if (data.settings.theme === 'light' || data.settings.theme === 'dark') applyTheme(data.settings.theme);
+            var s = data.settings;
+            var changed = false;
+            if (typeof s.soundEnabled === 'boolean') { settings.soundEnabled = s.soundEnabled; changed = true; }
+            if (SFX_STYLES.indexOf(s.sfxStyle) >= 0) { settings.sfxStyle = s.sfxStyle; changed = true; }
+            if (VOICE_MODES.indexOf(s.voiceMode) >= 0) { settings.voiceMode = s.voiceMode; changed = true; }
+            if (VOICE_PACKS.indexOf(s.voicePack) >= 0) { settings.voicePack = s.voicePack; changed = true; }
+            if (changed) { saveSettings(); syncSoundUi(); }
+            if (s.theme === 'light' || s.theme === 'dark') applyTheme(s.theme);
           }
           closeBackupModal();
           toast('已完整恢复 ' + recs.length + ' 笔记录');
