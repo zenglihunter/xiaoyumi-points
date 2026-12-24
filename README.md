@@ -64,14 +64,14 @@
 
 ## 下载与安装
 
-- **直接下载最新 APK（`v1.0.6`，1.8 MB）**：
-  - [releases/xiaoyumi-points-v1.0.6.apk](releases/xiaoyumi-points-v1.0.6.apk)
-  - 或前往 [GitHub Releases](https://github.com/zenglihunter/xiaoyumi-points/releases) 查看历史版本（可随时从 `v1.0.5`、`v1.0.4` 等旧标签下载回退）
+- **直接下载最新 APK（`v1.0.7`，1.8 MB）**：
+  - [releases/xiaoyumi-points-v1.0.7.apk](releases/xiaoyumi-points-v1.0.7.apk)
+  - 或前往 [GitHub Releases](https://github.com/zenglihunter/xiaoyumi-points/releases) 查看历史版本（可随时从 `v1.0.6`、`v1.0.5` 等旧标签下载回退）
 - **系统要求**：Android 7.0 及以上（`minSdk 24` / `targetSdk 35`）
 - **应用信息**：包名 `com.xiaoyumi.points` ｜ 桌面名称 `小玉米积分`
 - **安装说明**：下载后在手机上点击 APK 安装（首次安装如提示“允许安装未知来源应用”，按系统引导开启即可）
-- **覆盖升级**：保持同一签名即可直接覆盖安装升级，不会丢失手机本地记录（`v1.0.6` 签名 SHA-256：`6caf4cbe675f8be6fe706d7f2b8e18cd2c66fd5449ec0b388fcf27d10ad86704`）
-  - *升级提示*：首次从 `v1.0.5` 及更早版本升级到 `v1.0.6` 时，应用会自动标记已解锁的星球/勋章（避免一次弹出大量旧券），并额外赠送 **1 张新功能上线体验券**；如需回退旧版本，建议先导出一份备份再卸载重装并导入。
+- **覆盖升级**：保持同一签名即可直接覆盖安装升级，不会丢失手机本地记录（`v1.0.7` 签名 SHA-256：`6caf4cbe675f8be6fe706d7f2b8e18cd2c66fd5449ec0b388fcf27d10ad86704`）
+  - *升级提示*：首次从 `v1.0.5` 及更早版本升级到 `v1.0.6`+ 时，应用会自动标记已解锁的星球/勋章（避免一次弹出大量旧券），并额外赠送 **1 张新功能上线体验券**；如需回退旧版本，建议先导出一份备份再卸载重装并导入。
 
 ---
 
@@ -167,15 +167,15 @@ chmod +x android/build-apk.sh
 ./android/build-apk.sh
 ```
 
-默认会在仓库根目录输出 `xiaoyumi-points-v1.0.6.apk`（如不存在签名文件，会自动在 `android/debug.keystore` 生成本地调试密钥）。
+默认会在仓库根目录输出 `xiaoyumi-points-v1.0.7.apk`（如不存在签名文件，会自动在 `android/debug.keystore` 生成本地调试密钥）。
 
 ### 自定义签名与版本号
 
 如需使用自己的正式密钥保持跨版本覆盖升级，可通过环境变量传入：
 
 ```bash
-VERSION_CODE=47 \
-VERSION_NAME=1.0.7 \
+VERSION_CODE=48 \
+VERSION_NAME=1.0.8 \
 KEYSTORE_PATH=/path/to/your-release.keystore \
 KEYSTORE_PASS="your_store_pass" \
 KEY_ALIAS="your_alias" \
@@ -197,7 +197,7 @@ KEY_PASS="your_key_pass" \
 │       ├── AndroidManifest.xml                        # 无网络权限声明、图标与 Activity 配置
 │       ├── java/com/xiaoyumi/points/MainActivity.java # WebView 宿主、Edge-to-Edge、原生 MediaPlayer 离线音频、返回键与 SAF 文件桥接
 │       ├── assets/www/
-│       │   ├── index.html                             # 界面与交互（深空 UI、幸运转盘、头像设置、音效与语音、家长锁、图鉴、日历勋章、趋势榜、JSON/CSV 备份）
+│       │   ├── index.html                             # 界面与交互（动态星空流星、深空 UI、幸运转盘、头像设置、音效与语音、家长锁、图鉴、日历勋章、趋势榜、JSON/CSV 备份）
 │       │   ├── local-bridge.js                        # 本地 JSON 存储适配器
 │       │   └── assets/
 │       │       ├── audio/                             # 4 段内置可爱卡通 AI 语音（2 种音色 × 加分/兑换）
@@ -211,13 +211,19 @@ KEY_PASS="your_key_pass" \
 │   ├── app-icon.png                                   # README 展示用圆角图标
 │   └── screenshots/                                   # 应用实机界面截图
 ├── releases/
-│   └── xiaoyumi-points-v1.0.6.apk                     # 已签名的离线安装包
+│   └── xiaoyumi-points-v1.0.7.apk                     # 已签名的离线安装包
 └── README.md
 ```
 
 ---
 
 ## 版本更新记录
+
+### v1.0.7
+- **界面与特效优化**
+  - **Hero 主卡布局优化（方案 A）**：将 **「🎡 幸运转盘 / 抽奖 ×N」** 胶囊移至「本周 / 本月 / 累计」切换条右侧空白处，恢复上方积分与星球等级的简洁比例，不增加卡片高度、窄屏不再挤成两行
+  - **升级动态星空与对角流星**：用轻量级 Canvas 星空引擎（`#skyCanvas`）替代原静态圆点与垂直斜线流星，支持 3 层景深星星（微尘星、彩晕星、四角十字星芒）独立呼吸闪烁、真正斜向划过的渐隐流星尾迹与星尘火花（偶发双流星），并针对浅色/深色主题自动适配配色
+  - **Hero 主卡星空微流星**：主卡内升级双层异步闪烁星光与一条对角微流星，切后台自动暂停 `requestAnimationFrame` 省电
 
 ### v1.0.6
 - **新功能**

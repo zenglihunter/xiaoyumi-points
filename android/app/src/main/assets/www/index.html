@@ -80,52 +80,18 @@
     background:var(--bg);color:var(--ink);min-height:100vh;padding:var(--safe-top,0px) calc(14px + var(--safe-right,0px)) calc(96px + var(--safe-bottom,0px)) calc(14px + var(--safe-left,0px));-webkit-font-smoothing:antialiased;}
   .safe-top-scrim{position:fixed;top:0;left:0;right:0;height:var(--safe-top,0px);z-index:55;pointer-events:none;background:var(--scrim-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .22s ease;}
   .safe-top-scrim.scrolled{opacity:1;}
-  /* ===== 宇宙星空背景（固定，不随滚动） ===== */
+  /* ===== 宇宙星空背景（固定，不随滚动，由 #skyCanvas 渲染层次星空与对角流星） ===== */
   body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
-      radial-gradient(1.6px 1.6px at 9% 14%, rgba(255,255,255,.95), transparent),
-      radial-gradient(1px 1px at 21% 31%, rgba(255,255,255,.7), transparent),
-      radial-gradient(2px 2px at 34% 9%, rgba(255,222,150,.9), transparent),
-      radial-gradient(1.2px 1.2px at 47% 22%, rgba(255,255,255,.8), transparent),
-      radial-gradient(1px 1px at 62% 13%, rgba(255,255,255,.6), transparent),
-      radial-gradient(1.8px 1.8px at 78% 28%, rgba(255,255,255,.95), transparent),
-      radial-gradient(1.3px 1.3px at 91% 11%, rgba(255,222,150,.85), transparent),
-      radial-gradient(1px 1px at 14% 48%, rgba(255,255,255,.6), transparent),
-      radial-gradient(1.6px 1.6px at 29% 63%, rgba(255,255,255,.85), transparent),
-      radial-gradient(1px 1px at 41% 41%, rgba(255,255,255,.5), transparent),
-      radial-gradient(2px 2px at 55% 57%, rgba(255,222,150,.8), transparent),
-      radial-gradient(1.2px 1.2px at 68% 44%, rgba(255,255,255,.7), transparent),
-      radial-gradient(1px 1px at 83% 61%, rgba(255,255,255,.6), transparent),
-      radial-gradient(1.5px 1.5px at 95% 52%, rgba(255,255,255,.85), transparent),
-      radial-gradient(1px 1px at 6% 76%, rgba(255,255,255,.5), transparent),
-      radial-gradient(1.7px 1.7px at 19% 88%, rgba(255,222,150,.8), transparent),
-      radial-gradient(1.2px 1.2px at 33% 72%, rgba(255,255,255,.7), transparent),
-      radial-gradient(1px 1px at 49% 94%, rgba(255,255,255,.55), transparent),
-      radial-gradient(1.6px 1.6px at 64% 81%, rgba(255,255,255,.9), transparent),
-      radial-gradient(1.1px 1.1px at 79% 92%, rgba(255,222,150,.75), transparent),
-      radial-gradient(1.4px 1.4px at 90% 74%, rgba(255,255,255,.8), transparent),
-      radial-gradient(1px 1px at 72% 67%, rgba(255,255,255,.5), transparent),
-      radial-gradient(ellipse 60% 38% at 10% 4%, var(--sky-nebula1), transparent 70%),
-      radial-gradient(ellipse 52% 40% at 94% 16%, var(--sky-nebula2), transparent 70%),
-      radial-gradient(ellipse 90% 48% at 50% 106%, var(--sky-nebula3), transparent 72%),
+      linear-gradient(128deg, transparent 20%, rgba(167,139,250,.08) 45%, rgba(125,211,252,.06) 55%, transparent 80%),
+      radial-gradient(ellipse 62% 40% at 10% 4%, var(--sky-nebula1), transparent 70%),
+      radial-gradient(ellipse 56% 42% at 94% 16%, var(--sky-nebula2), transparent 70%),
+      radial-gradient(ellipse 92% 48% at 50% 106%, var(--sky-nebula3), transparent 72%),
       var(--sky-grad);}
-  body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    background-image:
-      radial-gradient(2px 2px at 16% 24%, #fff, transparent),
-      radial-gradient(2.4px 2.4px at 73% 18%, #ffe9a8, transparent),
-      radial-gradient(2px 2px at 44% 66%, #fff, transparent),
-      radial-gradient(2.2px 2.2px at 88% 78%, #fff, transparent),
-      radial-gradient(1.8px 1.8px at 30% 90%, #ffe9a8, transparent),
-      radial-gradient(2px 2px at 60% 40%, #fff, transparent);
-    animation:starTwinkle 4.5s ease-in-out infinite alternate;}
-  @keyframes starTwinkle{from{opacity:.2;}to{opacity:.9;}}
+  .sky-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
   button,input,select{font-family:inherit;}
   .num{font-variant-numeric:tabular-nums;}
   .wrap{max-width:480px;margin:0 auto;position:relative;z-index:1;}
-  .wrap::before{content:"";position:fixed;top:-160px;left:80%;width:2px;height:150px;z-index:0;pointer-events:none;
-    background:linear-gradient(180deg,transparent,rgba(255,255,255,.9));border-radius:2px;
-    opacity:0;animation:meteor 9s ease-in infinite;}
-  @keyframes meteor{0%{transform:translateY(0) rotate(16deg);opacity:0;}5%{opacity:.85;}22%{transform:translateY(125vh) rotate(16deg);opacity:0;}100%{opacity:0;}}
 
   /* 顶部紧凑栏 */
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px 12px;}
@@ -147,7 +113,29 @@
 
   /* 深空 Hero 主卡 */
   .hero{background:radial-gradient(circle at 82% 18%, rgba(255,190,59,.22), transparent 36%),radial-gradient(circle at 18% 85%, rgba(99,102,241,.28), transparent 42%),linear-gradient(145deg,var(--space1),var(--space2) 55%,var(--space3));color:#fff;border:none;padding:18px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(28,26,76,.26);}
-  .hero-stars{position:absolute;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1.5px 1.5px at 14% 22%, #fff, transparent),radial-gradient(1px 1px at 34% 14%, #ffd166, transparent),radial-gradient(1.5px 1.5px at 58% 26%, #fff, transparent),radial-gradient(1px 1px at 74% 12%, #fff, transparent),radial-gradient(1.5px 1.5px at 90% 44%, #ffd166, transparent),radial-gradient(1px 1px at 42% 62%, #fff, transparent);}
+  .hero-stars{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.62;
+    background-image:
+      radial-gradient(1.5px 1.5px at 14% 22%, #fff, transparent),
+      radial-gradient(1.1px 1.1px at 34% 14%, #ffd166, transparent),
+      radial-gradient(1.6px 1.6px at 58% 26%, #fff, transparent),
+      radial-gradient(1.1px 1.1px at 74% 12%, #bae6fd, transparent),
+      radial-gradient(1.5px 1.5px at 90% 44%, #ffd166, transparent),
+      radial-gradient(1px 1px at 42% 62%, #fff, transparent);
+    animation:heroTwinkleA 3.8s ease-in-out infinite alternate;}
+  .hero-stars::after{content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(1.3px 1.3px at 24% 38%, #ffe49e, transparent),
+      radial-gradient(1.2px 1.2px at 48% 12%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 66% 36%, #ddd6fe, transparent),
+      radial-gradient(1.1px 1.1px at 84% 22%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 10% 68%, #bae6fd, transparent);
+    animation:heroTwinkleB 5.4s ease-in-out infinite alternate-reverse;}
+  @keyframes heroTwinkleA{from{opacity:.32;}to{opacity:.85;}}
+  @keyframes heroTwinkleB{from{opacity:.2;}to{opacity:.78;}}
+  .hero-meteor{position:absolute;top:14%;right:-28px;width:110px;height:2px;pointer-events:none;z-index:1;transform:rotate(-32deg);transform-origin:right center;}
+  .hero-meteor span{position:relative;display:block;width:96px;height:2px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,222,138,.65) 32%,transparent);opacity:0;animation:heroMeteor 8.5s ease-out 1.4s infinite;}
+  .hero-meteor span::before{content:"";position:absolute;left:-2px;top:-2px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,228,158,.9);}
+  @keyframes heroMeteor{0%{transform:translateX(0);opacity:0;}3%{opacity:.95;}16%{transform:translateX(-340px);opacity:0;}100%{transform:translateX(-340px);opacity:0;}}
   .hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:2;}
   .hero-left{min-width:0;}
   .hero-label{font-size:12px;color:rgba(255,255,255,.72);font-weight:600;display:flex;align-items:center;gap:6px;}
@@ -169,7 +157,8 @@
   .pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd166,#ff8f1f);transition:width .4s ease;}
   .evo-ends{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.58);margin-top:5px;}
   .hero-foot{position:relative;z-index:2;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);}
-  .seg{display:inline-flex;background:rgba(0,0,0,.22);border-radius:10px;padding:3px;margin-bottom:10px;}
+  .hero-foot-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+  .seg{display:inline-flex;background:rgba(0,0,0,.22);border-radius:10px;padding:3px;}
   .seg button{border:none;background:transparent;color:rgba(255,255,255,.7);font-size:12px;font-weight:700;padding:4px 12px;border-radius:8px;cursor:pointer;transition:.15s;}
   .seg button.active{background:rgba(255,255,255,.18);color:#fff;}
   .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
@@ -427,7 +416,6 @@
   .star-wheel-btn:active{transform:scale(.96);}
 
   /* Hero 抽奖入口胶囊 */
-  .hero-pills{display:flex;align-items:center;flex-wrap:wrap;gap:6px;}
   .wheel-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 11px;font-size:12px;font-weight:700;color:rgba(255,255,255,.88);cursor:pointer;backdrop-filter:blur(6px);transition:.15s;white-space:nowrap;}
   .wheel-pill:active{transform:scale(.95);}
   .wheel-pill.has-ticket{background:linear-gradient(135deg,#ffe07d,#ff9f1c);border-color:#fff2bd;color:#2b1c00;font-weight:900;box-shadow:0 0 14px rgba(255,190,59,.55);animation:ticketPulse 1.8s ease-in-out infinite;}
@@ -484,6 +472,7 @@
 </head>
 <body>
 <div class="safe-top-scrim" id="safeTopScrim" aria-hidden="true"></div>
+<canvas id="skyCanvas" class="sky-canvas" aria-hidden="true"></canvas>
 <div class="wrap">
   <header class="topbar">
     <button class="brand" id="brandBtn" type="button" title="点击设置头像、名称与家长锁" aria-label="设置头像、名称与家长锁">
@@ -503,14 +492,12 @@
   <!-- 深空 Hero 主卡 -->
   <section class="card hero">
     <div class="hero-stars"></div>
+    <div class="hero-meteor" aria-hidden="true"><span></span></div>
     <div class="hero-top">
       <div class="hero-left">
         <div class="hero-label">当前可用积分</div>
         <div class="hero-num num" id="balance">0</div>
-        <div class="hero-pills">
-          <button class="lv-pill" id="lvPill" type="button"><img alt="" id="lvPillImg"><span id="lvPillTxt">Lv.1 月球</span><span style="opacity:.7">›</span></button>
-          <button class="wheel-pill" id="wheelEntryBtn" type="button">🎡 幸运转盘</button>
-        </div>
+        <button class="lv-pill" id="lvPill" type="button"><img alt="" id="lvPillImg"><span id="lvPillTxt">Lv.1 月球</span><span style="opacity:.7">›</span></button>
       </div>
       <div class="hero-art">
         <img alt="宇航员骑火箭" class="astro-img" src="assets/3zYNyqPoqbib1VsQdimBq9.png">
@@ -523,10 +510,13 @@
       <div class="evo-ends num"><span id="evoStart">月球 0</span><span id="evoEnd">水星 40</span></div>
     </div>
     <div class="hero-foot">
-      <div class="seg" id="periodSeg">
-        <button class="active" data-p="week" type="button">本周</button>
-        <button data-p="month" type="button">本月</button>
-        <button data-p="all" type="button">累计</button>
+      <div class="hero-foot-top">
+        <div class="seg" id="periodSeg">
+          <button class="active" data-p="week" type="button">本周</button>
+          <button data-p="month" type="button">本月</button>
+          <button data-p="all" type="button">累计</button>
+        </div>
+        <button class="wheel-pill" id="wheelEntryBtn" type="button">🎡 幸运转盘</button>
       </div>
       <div class="metrics num">
         <div class="metric"><div class="mv g" id="mGain">+0</div><div class="mk">获得积分</div></div>
@@ -2951,7 +2941,267 @@
     return false;
   };
 
+  /* ===== 动态星空与对角流星背景（主题自适应 + 后台自动暂停省电） ===== */
+  function initCosmicSky(){
+    var canvas = $('skyCanvas');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var W = 0, H = 0, dpr = 1;
+    var stars = [], meteors = [], sparks = [];
+    var rafId = null, lastTs = 0, nextMeteorIn = 0.9, twinQueue = [];
+
+    var DARK_TINTS = [
+      [255,255,255], [255,228,158], [186,230,253], [221,214,254], [255,244,214]
+    ];
+    var LIGHT_TINTS = [
+      [99,102,241], [245,158,11], [139,92,246], [56,189,248]
+    ];
+
+    function rand(min, max){ return min + Math.random() * (max - min); }
+    function buildStars(){
+      stars = [];
+      var counts = [52, 33, 10];
+      for (var tier = 0; tier < 3; tier++) {
+        for (var i = 0; i < counts[tier]; i++) {
+          var r = tier === 0 ? rand(0.45, 0.85) : (tier === 1 ? rand(0.9, 1.45) : rand(1.5, 2.2));
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: r,
+            tier: tier,
+            tintIdx: Math.floor(Math.random() * 5),
+            baseA: tier === 0 ? rand(0.28, 0.62) : (tier === 1 ? rand(0.52, 0.88) : rand(0.75, 1.0)),
+            phase: rand(0, Math.PI * 2),
+            speed: tier === 0 ? rand(0.5, 1.1) : (tier === 1 ? rand(0.9, 1.9) : rand(1.2, 2.3)),
+            vy: tier === 0 ? rand(-1.2, -0.3) : (tier === 1 ? rand(-2.0, -0.6) : rand(-1.0, -0.2))
+          });
+        }
+      }
+    }
+
+    function resize(){
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth || document.documentElement.clientWidth || 360;
+      H = window.innerHeight || document.documentElement.clientHeight || 720;
+      canvas.width = Math.max(1, Math.round(W * dpr));
+      canvas.height = Math.max(1, Math.round(H * dpr));
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildStars();
+    }
+
+    function spawnMeteor(isTwin){
+      var angleDeg = rand(28, 42);
+      var rad = angleDeg * Math.PI / 180;
+      var spd = rand(340, 560);
+      var startX = isTwin ? rand(W * 0.42, W * 1.05) : rand(W * 0.28, W * 1.12);
+      var startY = isTwin ? rand(-30, H * 0.26) : rand(-50, H * 0.36);
+      meteors.push({
+        x: startX,
+        y: startY,
+        vx: -Math.cos(rad) * spd,
+        vy: Math.sin(rad) * spd,
+        tailLen: rand(75, 145),
+        life: 0,
+        maxLife: rand(0.85, 1.35),
+        warm: Math.random() < 0.5,
+        sparkLeft: 2 + Math.floor(Math.random() * 3),
+        nextSpark: rand(0.08, 0.22)
+      });
+    }
+
+    function drawCrossStar(x, y, size, rgb, alpha){
+      ctx.save();
+      ctx.translate(x, y);
+      var g = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 4.2);
+      g.addColorStop(0, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (alpha * 0.85).toFixed(3) + ')');
+      g.addColorStop(0.35, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (alpha * 0.25).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 4.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      var arm = size * 3.8;
+      var thin = Math.max(0.45, size * 0.24);
+      ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + Math.min(1, alpha * 1.05).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.moveTo(0, -arm); ctx.lineTo(thin, -thin); ctx.lineTo(arm, 0); ctx.lineTo(thin, thin);
+      ctx.lineTo(0, arm); ctx.lineTo(-thin, thin); ctx.lineTo(-arm, 0); ctx.lineTo(-thin, -thin);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function frame(ts){
+      if (document.hidden) { rafId = null; return; }
+      if (!lastTs) lastTs = ts;
+      var dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+
+      var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Stars across 3 depth tiers
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        s.phase += s.speed * dt;
+        s.y += s.vy * dt;
+        if (s.y < -6) { s.y = H + 6; s.x = Math.random() * W; }
+        var tw = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
+        var a = s.baseA * tw * (isLight ? 0.34 : 1);
+        var palette = isLight ? LIGHT_TINTS : DARK_TINTS;
+        var rgb = palette[s.tintIdx % palette.length];
+        if (s.tier === 2) {
+          drawCrossStar(s.x, s.y, s.r * (0.85 + 0.22 * tw), rgb, a);
+        } else if (s.tier === 1) {
+          var hg = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3.0);
+          hg.addColorStop(0, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a.toFixed(3) + ')');
+          hg.addColorStop(0.5, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (a * 0.28).toFixed(3) + ')');
+          hg.addColorStop(1, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0)');
+          ctx.fillStyle = hg;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 3.0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 2. Meteor scheduler
+      nextMeteorIn -= dt;
+      if (nextMeteorIn <= 0) {
+        spawnMeteor(false);
+        if (Math.random() < 0.18) twinQueue.push(rand(0.22, 0.48));
+        nextMeteorIn = rand(2.6, 5.8);
+      }
+      for (var q = twinQueue.length - 1; q >= 0; q--) {
+        twinQueue[q] -= dt;
+        if (twinQueue[q] <= 0) { twinQueue.splice(q, 1); spawnMeteor(true); }
+      }
+
+      // 3. Draw active diagonal meteors
+      for (var m = meteors.length - 1; m >= 0; m--) {
+        var mt = meteors[m];
+        mt.life += dt;
+        mt.x += mt.vx * dt;
+        mt.y += mt.vy * dt;
+        if (mt.life >= mt.maxLife || mt.x < -mt.tailLen - 40 || mt.y > H + mt.tailLen + 40) {
+          meteors.splice(m, 1);
+          continue;
+        }
+        var prog = mt.life / mt.maxLife;
+        var fade = prog < 0.14 ? (prog / 0.14) : (prog > 0.65 ? Math.max(0, 1 - (prog - 0.65) / 0.35) : 1);
+        var mAlpha = fade * (isLight ? 0.55 : 0.96);
+
+        var mag = Math.hypot(mt.vx, mt.vy) || 1;
+        var tx = mt.x - (mt.vx / mag) * mt.tailLen;
+        var ty = mt.y - (mt.vy / mag) * mt.tailLen;
+
+        var tg = ctx.createLinearGradient(mt.x, mt.y, tx, ty);
+        if (isLight) {
+          tg.addColorStop(0, 'rgba(245,158,11,' + (mAlpha * 0.9).toFixed(3) + ')');
+          tg.addColorStop(0.32, 'rgba(99,102,241,' + (mAlpha * 0.45).toFixed(3) + ')');
+          tg.addColorStop(1, 'rgba(99,102,241,0)');
+        } else if (mt.warm) {
+          tg.addColorStop(0, 'rgba(255,255,255,' + mAlpha.toFixed(3) + ')');
+          tg.addColorStop(0.28, 'rgba(255,222,138,' + (mAlpha * 0.68).toFixed(3) + ')');
+          tg.addColorStop(1, 'rgba(255,190,59,0)');
+        } else {
+          tg.addColorStop(0, 'rgba(255,255,255,' + mAlpha.toFixed(3) + ')');
+          tg.addColorStop(0.28, 'rgba(186,230,253,' + (mAlpha * 0.65).toFixed(3) + ')');
+          tg.addColorStop(1, 'rgba(129,140,248,0)');
+        }
+
+        ctx.strokeStyle = tg;
+        ctx.lineWidth = isLight ? 1.8 : 2.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(mt.x, mt.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+
+        // Head coma glow
+        var cg = ctx.createRadialGradient(mt.x, mt.y, 0, mt.x, mt.y, isLight ? 7 : 10);
+        cg.addColorStop(0, isLight
+          ? 'rgba(255,255,255,' + (mAlpha * 0.95).toFixed(3) + ')'
+          : 'rgba(255,255,255,' + mAlpha.toFixed(3) + ')');
+        cg.addColorStop(0.4, isLight
+          ? 'rgba(245,158,11,' + (mAlpha * 0.36).toFixed(3) + ')'
+          : (mt.warm ? 'rgba(255,214,102,' : 'rgba(186,230,253,') + (mAlpha * 0.45).toFixed(3) + ')');
+        cg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(mt.x, mt.y, isLight ? 7 : 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tiny fading spark flecks
+        mt.nextSpark -= dt;
+        if (mt.sparkLeft > 0 && mt.nextSpark <= 0 && prog < 0.72) {
+          mt.sparkLeft--;
+          mt.nextSpark = rand(0.11, 0.22);
+          sparks.push({
+            x: mt.x - (mt.vx / mag) * rand(4, 16) + rand(-3, 3),
+            y: mt.y - (mt.vy / mag) * rand(4, 16) + rand(-3, 3),
+            vx: rand(-14, 14),
+            vy: rand(-8, 18),
+            r: rand(0.8, 1.5),
+            life: 0,
+            maxLife: rand(0.28, 0.52),
+            warm: mt.warm
+          });
+        }
+      }
+
+      // 4. Spark flecks
+      for (var k = sparks.length - 1; k >= 0; k--) {
+        var sp = sparks[k];
+        sp.life += dt;
+        if (sp.life >= sp.maxLife) { sparks.splice(k, 1); continue; }
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        var sa = (1 - sp.life / sp.maxLife) * (isLight ? 0.45 : 0.85);
+        ctx.fillStyle = isLight
+          ? 'rgba(245,158,11,' + sa.toFixed(3) + ')'
+          : (sp.warm ? 'rgba(255,228,158,' : 'rgba(224,242,254,') + sa.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r * (1 - sp.life / sp.maxLife * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      rafId = window.requestAnimationFrame(frame);
+    }
+
+    function startLoop(){
+      if (rafId !== null || document.hidden) return;
+      lastTs = 0;
+      rafId = window.requestAnimationFrame(frame);
+    }
+
+    resize();
+    startLoop();
+    var rTimer = null;
+    function onResize(){
+      if (rTimer) clearTimeout(rTimer);
+      rTimer = setTimeout(resize, 120);
+    }
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) {
+        if (rafId !== null) { window.cancelAnimationFrame(rafId); rafId = null; }
+      } else {
+        startLoop();
+      }
+    });
+  }
+
   $('dateVal').value=dateOffsetStr(0);
+  initCosmicSky();
   loadData();
 })();
 </script>
