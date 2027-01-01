@@ -376,6 +376,16 @@
   .sound-lines{font-size:11px;color:var(--sub);line-height:1.55;margin-top:6px;padding:6px 9px;border-radius:9px;background:var(--pill-bg);}
   .voice-preview-row{display:flex;gap:8px;}
   .voice-preview-row button{flex:1;padding:7px 10px;font-size:12px;}
+  .wheel-set-box{background:var(--manage-bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:2px 0 8px;}
+  .ws-row{display:flex;align-items:center;gap:6px;}
+  .ws-input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;background:var(--field-bg);color:var(--ink);outline:none;color-scheme:var(--color-scheme);}
+  .ws-input:focus,.ws-sel:focus{border-color:var(--accent);background:var(--field-focus);}
+  .ws-sel{border:1.5px solid var(--line);border-radius:10px;padding:7px 6px;font-size:12px;font-weight:700;background:var(--field-bg);color:var(--ink);outline:none;color-scheme:var(--color-scheme);flex-shrink:0;}
+  .ws-list{margin-top:8px;}
+  .ws-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px;border-top:1px dashed var(--line);font-size:12px;font-weight:700;}
+  .ws-item:first-child{border-top:none;}
+  .ws-del{border:1px solid rgba(244,63,94,.35);background:transparent;color:var(--use);border-radius:8px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;}
+  .ws-empty{font-size:11px;color:var(--sub);line-height:1.5;padding:4px 2px 0;}
 
   /* 备份与恢复弹窗 */
   .backup-card{background:var(--manage-bg);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px;}
@@ -698,6 +708,46 @@
           <button class="profile-btn" id="previewUseSoundBtn" type="button">▶ 试听兑换</button>
         </div>
       </div>
+
+      <div class="setting-row">
+        <div class="setting-meta">
+          <div class="setting-name">🎡 节假日自动送抽奖券</div>
+          <div class="setting-desc">元旦、春节、元宵、清明、五一、六一、端午、中秋、国庆各自动 +1 次</div>
+        </div>
+        <button class="switch-btn on" id="holidaySpinSwitch" type="button" aria-label="开关节假日送抽奖券"></button>
+      </div>
+      <div class="wheel-set-box">
+        <div class="sound-group">
+          <div class="sound-label">🎁 手动赠送抽奖券（当前剩余 <b id="settingsWheelTickets" class="num">0</b> 张）</div>
+          <div class="opt-pills" id="manualReasonPills" style="margin-bottom:7px;">
+            <button class="opt-pill" data-mreason="🎂 生日快乐" type="button">🎂 生日快乐</button>
+            <button class="opt-pill" data-mreason="💯 进步奖励" type="button">💯 进步奖励</button>
+            <button class="opt-pill" data-mreason="🌟 特别表扬" type="button">🌟 特别表扬</button>
+          </div>
+          <div class="ws-row">
+            <input class="ws-input" id="manualGrantReason" maxlength="24" placeholder="赠送理由（如：宝贝生日快乐）" autocomplete="off">
+          </div>
+          <div class="ws-row" style="margin-top:7px;">
+            <div class="opt-pills" id="manualCountPills" style="flex:1;">
+              <button class="opt-pill active" data-mcnt="1" type="button">+1 次</button>
+              <button class="opt-pill" data-mcnt="2" type="button">+2 次</button>
+              <button class="opt-pill" data-mcnt="3" type="button">+3 次</button>
+            </div>
+            <button class="profile-btn primary" id="manualGrantBtn" type="button" style="padding:7px 14px;">🎁 立即赠送</button>
+          </div>
+        </div>
+        <div class="sound-group" style="margin-bottom:0;padding-top:8px;border-top:1px dashed var(--line);">
+          <div class="sound-label">🎂 专属纪念日（每年当天自动 +1 次抽奖）</div>
+          <div class="ws-row">
+            <select class="ws-sel" id="specialMonthSel" aria-label="月份"></select>
+            <select class="ws-sel" id="specialDaySel" aria-label="日期"></select>
+            <input class="ws-input" id="specialDayName" maxlength="14" placeholder="如：宝贝生日" autocomplete="off">
+            <button class="profile-btn" id="specialDayAddBtn" type="button" style="padding:7px 11px;white-space:nowrap;">添加</button>
+          </div>
+          <div class="ws-list" id="specialDayList"></div>
+        </div>
+      </div>
+
       <div class="setting-row">
         <div class="setting-meta">
           <div class="setting-name">🔒 家长锁（儿童只读模式）</div>
@@ -1031,15 +1081,33 @@
     if(box&&SLOGANS.length) box.textContent=SLOGANS[Math.floor(Math.random()*SLOGANS.length)];
   })();
 
-  /* ===== 设置持久化（音效、语音、家长锁） ===== */
+  /* ===== 设置持久化（音效、语音、转盘节日/纪念日、家长锁） ===== */
   var SFX_STYLES = ['classic', 'coin', 'musicbox', 'off'];
   var VOICE_MODES = ['both', 'gain', 'use', 'off'];
   var VOICE_PACKS = ['cute', 'boy'];
+  function sanitizeSpecialDays(arr){
+    if (!Array.isArray(arr)) return [];
+    var out = [], seen = {};
+    arr.slice(0, 20).forEach(function(it){
+      if (!it || typeof it !== 'object') return;
+      var mo = parseInt(it.month, 10), dy = parseInt(it.day, 10);
+      var nm = String(it.name || '').trim().slice(0, 14);
+      if (!isFinite(mo) || mo < 1 || mo > 12 || !isFinite(dy) || dy < 1 || dy > 31 || !nm) return;
+      var id = String(it.id || ('sp_' + mo + '_' + dy + '_' + nm)).slice(0, 40);
+      if (seen[id]) return;
+      seen[id] = true;
+      out.push({ id: id, month: mo, day: dy, name: nm });
+    });
+    out.sort(function(a, b){ return (a.month * 100 + a.day) - (b.month * 100 + b.day); });
+    return out;
+  }
   var settings = db && db.readKv ? db.readKv(SETTINGS_DB, {}) : {};
   if (typeof settings.soundEnabled !== 'boolean') settings.soundEnabled = true;
   if (SFX_STYLES.indexOf(settings.sfxStyle) < 0) settings.sfxStyle = 'classic';
   if (VOICE_MODES.indexOf(settings.voiceMode) < 0) settings.voiceMode = 'both';
   if (VOICE_PACKS.indexOf(settings.voicePack) < 0) settings.voicePack = 'cute';
+  if (typeof settings.holidaySpinEnabled !== 'boolean') settings.holidaySpinEnabled = true;
+  settings.customSpecialDays = sanitizeSpecialDays(settings.customSpecialDays);
   if (typeof settings.pinEnabled !== 'boolean') settings.pinEnabled = false;
   if (typeof settings.pinHash !== 'string') settings.pinHash = '';
   if (typeof settings.pinHint !== 'string') settings.pinHint = '';
@@ -2210,6 +2278,211 @@
     }
   }
 
+  /* ===== 中国节假日 & 自定义纪念日自动送抽奖券（2025–2050 纯离线） ===== */
+  // 每年对应：[春节, 元宵节, 清明节, 端午节, 中秋节] (公历 MM-DD)
+  var CN_LUNAR_HOLIDAYS = {
+    2025:['01-29','02-12','04-04','05-31','10-06'],
+    2026:['02-17','03-03','04-05','06-19','09-25'],
+    2027:['02-07','02-21','04-05','06-09','09-15'],
+    2028:['01-26','02-09','04-04','05-28','10-03'],
+    2029:['02-13','02-27','04-04','06-16','09-22'],
+    2030:['02-02','02-16','04-05','06-05','09-12'],
+    2031:['01-23','02-06','04-05','06-24','10-01'],
+    2032:['02-11','02-25','04-04','06-12','09-19'],
+    2033:['01-31','02-14','04-04','06-01','09-08'],
+    2034:['02-19','03-05','04-05','06-20','09-27'],
+    2035:['02-08','02-22','04-05','06-10','09-16'],
+    2036:['01-28','02-11','04-04','05-30','10-04'],
+    2037:['02-15','03-01','04-04','06-18','09-24'],
+    2038:['02-04','02-18','04-05','06-07','09-13'],
+    2039:['01-24','02-07','04-05','05-27','10-02'],
+    2040:['02-12','02-26','04-04','06-14','09-20'],
+    2041:['02-01','02-15','04-04','06-03','09-10'],
+    2042:['01-22','02-05','04-04','06-22','09-28'],
+    2043:['02-10','02-24','04-05','06-11','09-17'],
+    2044:['01-30','02-13','04-04','05-31','10-05'],
+    2045:['02-17','03-03','04-04','06-19','09-25'],
+    2046:['02-06','02-20','04-04','06-08','09-15'],
+    2047:['01-26','02-09','04-05','05-29','10-04'],
+    2048:['02-14','02-28','04-04','06-15','09-22'],
+    2049:['02-02','02-16','04-04','06-04','09-11'],
+    2050:['01-23','02-06','04-04','06-23','09-30']
+  };
+
+  function isLeapYear(y){ return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+  function daysInMonthOf(y, m){
+    if (m === 2) return isLeapYear(y) ? 29 : 28;
+    return [0,31,28,31,30,31,30,31,31,30,31,30,31][m] || 30;
+  }
+  function parseYmdUtcMs(ymd){
+    var p = String(ymd || '').split('-');
+    if (p.length !== 3) return NaN;
+    return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function diffDaysYmd(aYmd, bYmd){
+    return Math.round((parseYmdUtcMs(aYmd) - parseYmdUtcMs(bYmd)) / 86400000);
+  }
+
+  function getYearHolidays(year){
+    var list = [
+      { id:'new_year',      ico:'🎊', name:'元旦',     date: year + '-01-01', span: 1 },
+      { id:'labor_day',     ico:'🛠️', name:'劳动节',   date: year + '-05-01', span: 3 },
+      { id:'childrens_day', ico:'🎈', name:'儿童节',   date: year + '-06-01', span: 1 },
+      { id:'national_day',  ico:'🇨🇳', name:'国庆节',   date: year + '-10-01', span: 3 }
+    ];
+    var lun = CN_LUNAR_HOLIDAYS[year];
+    if (lun) {
+      list.push({ id:'spring_festival',  ico:'🧧', name:'春节',   date: year + '-' + lun[0], span: 3 });
+      list.push({ id:'lantern_festival', ico:'🏮', name:'元宵节', date: year + '-' + lun[1], span: 1 });
+      list.push({ id:'qingming',         ico:'🌿', name:'清明节', date: year + '-' + lun[2], span: 1 });
+      list.push({ id:'dragon_boat',      ico:'🐉', name:'端午节', date: year + '-' + lun[3], span: 1 });
+      list.push({ id:'mid_autumn',       ico:'🥮', name:'中秋节', date: year + '-' + lun[4], span: 1 });
+    }
+    list.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    return list;
+  }
+
+  function getYearSpecialDays(year){
+    var out = [];
+    (settings.customSpecialDays || []).forEach(function(item){
+      var d = Math.min(item.day, daysInMonthOf(year, item.month));
+      out.push({
+        id: item.id,
+        ico: '🎂',
+        name: item.name,
+        date: year + '-' + pad2(item.month) + '-' + pad2(d),
+        span: 1,
+        custom: true
+      });
+    });
+    return out;
+  }
+
+  function checkHolidayAndSpecialGrants(nowDate){
+    var now = nowDate || new Date();
+    var year = now.getFullYear();
+    var todayStr = dateStrFromObj(now);
+    var newly = [];
+    var dirty = false;
+
+    if (settings.holidaySpinEnabled) {
+      getYearHolidays(year).forEach(function(h){
+        var diff = diffDaysYmd(todayStr, h.date);
+        if (diff >= 0 && diff < h.span) {
+          var key = 'holiday:' + year + ':' + h.id;
+          if (!wheelState.claimed[key]) {
+            wheelState.claimed[key] = true;
+            wheelState.tickets += 1;
+            var label = h.ico + ' ' + h.name + '快乐福利';
+            wheelState.pendingReasons.push(label);
+            newly.push({ key: key, label: label });
+            dirty = true;
+          }
+        }
+      });
+    }
+
+    getYearSpecialDays(year).forEach(function(sp){
+      if (todayStr === sp.date) {
+        var key = 'special:' + year + ':' + sp.id;
+        if (!wheelState.claimed[key]) {
+          wheelState.claimed[key] = true;
+          wheelState.tickets += 1;
+          var label = sp.ico + ' ' + sp.name + '专属福利';
+          wheelState.pendingReasons.push(label);
+          newly.push({ key: key, label: label });
+          dirty = true;
+        }
+      }
+    });
+
+    if (dirty) saveWheelState();
+    return newly;
+  }
+
+  function getNextHolidayOrSpecial(nowDate){
+    var now = nowDate || new Date();
+    var year = now.getFullYear();
+    var todayStr = dateStrFromObj(now);
+    var candidates = [];
+    if (settings.holidaySpinEnabled) {
+      candidates = candidates.concat(getYearHolidays(year), getYearHolidays(year + 1));
+    }
+    candidates = candidates.concat(getYearSpecialDays(year), getYearSpecialDays(year + 1));
+    if (!candidates.length) return null;
+
+    // First check if today falls in an active holiday/special day
+    for (var i = 0; i < candidates.length; i++) {
+      var c = candidates[i];
+      var d = diffDaysYmd(todayStr, c.date);
+      if (d >= 0 && d < c.span) {
+        return { item: c, daysLeft: 0, active: true };
+      }
+    }
+    // Otherwise pick the nearest future date
+    var best = null, bestDiff = Infinity;
+    for (var j = 0; j < candidates.length; j++) {
+      var f = candidates[j];
+      var left = diffDaysYmd(f.date, todayStr);
+      if (left > 0 && left < bestDiff) {
+        bestDiff = left;
+        best = { item: f, daysLeft: left, active: false };
+      }
+    }
+    return best;
+  }
+
+  function grantManualTickets(count, reason){
+    var n = Math.max(1, Math.min(10, parseInt(count, 10) || 1));
+    var cleanReason = String(reason || '').trim().slice(0, 24) || '家长特别奖励';
+    if (!/^[\uD800-\uDBFF]|^[🎁🎂💯🌟🎉🎊🧧🎈]/.test(cleanReason)) {
+      cleanReason = '🎁 ' + cleanReason;
+    }
+    wheelState.tickets += n;
+    for (var i = 0; i < n; i++) wheelState.pendingReasons.push(cleanReason);
+    saveWheelState();
+    syncWheelUi();
+    syncWheelSettingsUi();
+    if ($('wheelMask').classList.contains('open')) renderWheelGoalsAndHistory();
+    playSfx('gain');
+    toast('已赠送 +' + n + ' 张抽奖券（' + cleanReason + '）', 2600);
+  }
+
+  var manualGrantCount = 1;
+  function syncWheelSettingsUi(){
+    var sw = $('holidaySpinSwitch');
+    if (sw) sw.classList.toggle('on', !!settings.holidaySpinEnabled);
+    var curEl = $('settingsWheelTickets');
+    if (curEl) curEl.textContent = String(wheelState ? wheelState.tickets : 0);
+    syncPillActive('manualCountPills', 'data-mcnt', String(manualGrantCount));
+
+    var listBox = $('specialDayList');
+    if (listBox) {
+      listBox.textContent = '';
+      var arr = settings.customSpecialDays || [];
+      if (!arr.length) {
+        var emp = document.createElement('div'); emp.className = 'ws-empty';
+        emp.textContent = '暂未添加专属纪念日（如宝贝生日，添加后每年当天自动送 +1 次抽奖）';
+        listBox.appendChild(emp);
+      } else {
+        arr.forEach(function(item){
+          var row = document.createElement('div'); row.className = 'ws-item';
+          var txt = document.createElement('span');
+          txt.textContent = '🎂 ' + pad2(item.month) + '月' + pad2(item.day) + '日 · ' + item.name;
+          var del = document.createElement('button'); del.type = 'button'; del.className = 'ws-del'; del.textContent = '删除';
+          del.addEventListener('click', function(){
+            settings.customSpecialDays = (settings.customSpecialDays || []).filter(function(x){ return x.id !== item.id; });
+            saveSettings();
+            syncWheelSettingsUi();
+            if ($('wheelMask').classList.contains('open')) renderWheelGoalsAndHistory();
+            toast('已删除纪念日「' + item.name + '」', 1800);
+          });
+          row.appendChild(txt); row.appendChild(del); listBox.appendChild(row);
+        });
+      }
+    }
+  }
+
   function renderWheelGoalsAndHistory(){
     var gBox = $('wheelGoalsBox');
     if (gBox) {
@@ -2219,12 +2492,22 @@
       var nxt = STAR_LEVELS[curLevelIdx + 1];
       var achList = getAchievements(st);
       var achDone = achList.filter(function(a){ return a.on; }).length;
+      var nextFest = getNextHolidayOrSpecial(new Date());
+      var festRow;
+      if (nextFest && nextFest.active) {
+        festRow = { ico: nextFest.item.ico, name: '今日节日福利', val: nextFest.item.name + '已送 ✓', done: true };
+      } else if (nextFest) {
+        festRow = { ico: nextFest.item.ico, name: '下个节日福利', val: nextFest.item.name + '（' + nextFest.daysLeft + ' 天后）', done: false };
+      } else {
+        festRow = { ico: '🎊', name: '节假日福利', val: '未开启（设置中可开）', done: false };
+      }
       var goalRows = [
         nxt ? { ico:'🪐', name:'下一颗星球', val:'距「'+nxt.name+'」差 '+(nxt.min-st.totalGain)+' 分', done:false }
             : { ico:'🪐', name:'宇宙图鉴', val:'已全部点亮', done:true },
         { ico:'🎯', name:'本周攒满 50 分', val: wk.weekGain >= 50 ? '已达成 ✓' : (wk.weekGain + ' / 50 分'), done: wk.weekGain >= 50 },
         { ico:'📅', name:'本周打卡 5 天', val: wk.weekActiveDays >= 5 ? '已达成 ✓' : (wk.weekActiveDays + ' / 5 天'), done: wk.weekActiveDays >= 5 },
-        { ico:'🏅', name:'成就勋章', val: achDone + ' / ' + achList.length + ' 枚（解锁 +1 券）', done: achDone === achList.length }
+        { ico:'🏅', name:'成就勋章', val: achDone + ' / ' + achList.length + ' 枚（解锁 +1 券）', done: achDone === achList.length },
+        festRow
       ];
       goalRows.forEach(function(g){
         var r = document.createElement('div'); r.className = 'wheel-goal-row';
@@ -2257,11 +2540,15 @@
 
   function openWheelModal(){
     buildWheelSvg();
+    var festive = checkHolidayAndSpecialGrants(new Date());
     syncWheelUi();
     renderWheelGoalsAndHistory();
     var res = $('wheelResult');
     if (res && !wheelSpinning) { res.className = 'wheel-result'; res.textContent = ''; }
     $('wheelMask').classList.add('open');
+    if (festive.length > 0) {
+      toast('🎉 ' + festive[0].label + '，获赠抽奖券 +' + festive.length + '！', 3000);
+    }
   }
   function closeWheelModal(){
     if (wheelSpinning) return;
@@ -2272,7 +2559,7 @@
   function spinLuckyWheel(){
     if (wheelSpinning || !ready || !db) return;
     if (!wheelState || wheelState.tickets <= 0) {
-      toast('暂无抽奖券，解锁星球或完成小目标即可获得');
+      toast('暂无抽奖券，解锁星球、节假日或完成小目标即可获得');
       return;
     }
     var winIdx = pickWheelPrizeIndex();
@@ -2347,6 +2634,109 @@
   $('wheelClose').addEventListener('click', closeWheelModal);
   $('wheelMask').addEventListener('click', function(e){ if (e.target === $('wheelMask')) closeWheelModal(); });
   $('wheelSpinBtn').addEventListener('click', spinLuckyWheel);
+
+  // 设置面板：节假日开关、手动赠送、专属纪念日
+  (function initWheelSettingsControls(){
+    var mSel = $('specialMonthSel'), dSel = $('specialDaySel');
+    function fillDayOpts(month, keepDay){
+      if (!dSel) return;
+      var maxD = [0,31,29,31,30,31,30,31,31,30,31,30,31][month] || 31;
+      var cur = Math.min(keepDay || Number(dSel.value) || 1, maxD);
+      dSel.textContent = '';
+      for (var d = 1; d <= maxD; d++) {
+        var o = document.createElement('option'); o.value = String(d); o.textContent = d + '日'; dSel.appendChild(o);
+      }
+      dSel.value = String(cur);
+    }
+    if (mSel) {
+      mSel.textContent = '';
+      for (var m = 1; m <= 12; m++) {
+        var mo = document.createElement('option'); mo.value = String(m); mo.textContent = m + '月'; mSel.appendChild(mo);
+      }
+      var today = new Date();
+      mSel.value = String(today.getMonth() + 1);
+      fillDayOpts(today.getMonth() + 1, today.getDate());
+      mSel.addEventListener('change', function(){ fillDayOpts(Number(mSel.value) || 1); });
+    }
+
+    var hSw = $('holidaySpinSwitch');
+    if (hSw) hSw.addEventListener('click', function(){
+      settings.holidaySpinEnabled = !settings.holidaySpinEnabled;
+      saveSettings();
+      var got = settings.holidaySpinEnabled ? checkHolidayAndSpecialGrants(new Date()) : [];
+      syncWheelUi();
+      syncWheelSettingsUi();
+      if (got.length > 0) {
+        toast('已开启节假日福利，' + got[0].label + ' +' + got.length + ' 券！', 2800);
+      } else {
+        toast(settings.holidaySpinEnabled ? '已开启中国节假日自动送券' : '已关闭节假日自动送券', 1800);
+      }
+    });
+
+    var quickBox = $('manualReasonPills');
+    if (quickBox) quickBox.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-mreason]') : null;
+      if (!b || !quickBox.contains(b)) return;
+      var inp = $('manualGrantReason');
+      if (inp) inp.value = b.getAttribute('data-mreason') || '';
+    });
+
+    var cntBox = $('manualCountPills');
+    if (cntBox) cntBox.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-mcnt]') : null;
+      if (!b || !cntBox.contains(b)) return;
+      manualGrantCount = Math.max(1, Math.min(3, parseInt(b.getAttribute('data-mcnt'), 10) || 1));
+      syncWheelSettingsUi();
+    });
+
+    var grantBtn = $('manualGrantBtn');
+    if (grantBtn) grantBtn.addEventListener('click', function(){
+      var inp = $('manualGrantReason');
+      var r = inp ? inp.value.trim() : '';
+      grantManualTickets(manualGrantCount, r);
+      if (inp) inp.value = '';
+    });
+
+    var addSpBtn = $('specialDayAddBtn');
+    if (addSpBtn) addSpBtn.addEventListener('click', function(){
+      var nameInp = $('specialDayName');
+      var nm = nameInp ? nameInp.value.trim() : '';
+      if (!nm) { toast('请填写纪念日名称，如：宝贝生日'); if (nameInp) nameInp.focus(); return; }
+      var mo = Math.max(1, Math.min(12, parseInt(mSel ? mSel.value : '1', 10) || 1));
+      var dy = Math.max(1, Math.min(31, parseInt(dSel ? dSel.value : '1', 10) || 1));
+      var arr = settings.customSpecialDays || [];
+      if (arr.length >= 20) { toast('最多可添加 20 个专属纪念日'); return; }
+      var dup = arr.some(function(x){ return x.month === mo && x.day === dy && x.name === nm; });
+      if (dup) { toast('该纪念日已存在'); return; }
+      var id = 'sp_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      arr.push({ id: id, month: mo, day: dy, name: nm.slice(0, 14) });
+      arr.sort(function(a, b){ return (a.month * 100 + a.day) - (b.month * 100 + b.day); });
+      settings.customSpecialDays = arr;
+      saveSettings();
+      if (nameInp) nameInp.value = '';
+      var got = checkHolidayAndSpecialGrants(new Date());
+      syncWheelUi();
+      syncWheelSettingsUi();
+      if (got.length > 0) {
+        toast('🎉 正好是今天！已添加「' + nm + '」并立刻赠送 +1 张抽奖券！', 3200);
+      } else {
+        toast('已添加「' + nm + '」（每年 ' + pad2(mo) + '月' + pad2(dy) + '日 自动送 1 次抽奖）', 2600);
+      }
+    });
+
+    // 跨天回到前台时自动补检节日/纪念日福利
+    document.addEventListener('visibilitychange', function(){
+      if (!document.hidden && ready) {
+        var got = checkHolidayAndSpecialGrants(new Date());
+        if (got.length > 0) {
+          syncWheelUi();
+          toast('🎉 ' + got[0].label + '，获赠抽奖券 +' + got.length + '！', 3400);
+        }
+      }
+    });
+
+    syncWheelSettingsUi();
+  })();
 
   /* ===== 切换控件 ===== */
   $('periodSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;period=b.getAttribute('data-p');$('periodSeg').querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});render();});
@@ -2568,6 +2958,7 @@
     $('profileTitleInput').value = getProfileTitle();
     syncProfilePreview();
     syncSoundUi();
+    syncWheelSettingsUi();
     syncLockUi();
     $('profileMask').classList.add('open');
   }
@@ -2665,6 +3056,8 @@
           sfxStyle: settings.sfxStyle,
           voiceMode: settings.voiceMode,
           voicePack: settings.voicePack,
+          holidaySpinEnabled: !!settings.holidaySpinEnabled,
+          customSpecialDays: settings.customSpecialDays || [],
           theme: document.documentElement.getAttribute('data-theme') || 'dark'
         },
         wheel: wheelState
@@ -2709,7 +3102,9 @@
             if (SFX_STYLES.indexOf(s.sfxStyle) >= 0) { settings.sfxStyle = s.sfxStyle; changed = true; }
             if (VOICE_MODES.indexOf(s.voiceMode) >= 0) { settings.voiceMode = s.voiceMode; changed = true; }
             if (VOICE_PACKS.indexOf(s.voicePack) >= 0) { settings.voicePack = s.voicePack; changed = true; }
-            if (changed) { saveSettings(); syncSoundUi(); }
+            if (typeof s.holidaySpinEnabled === 'boolean') { settings.holidaySpinEnabled = s.holidaySpinEnabled; changed = true; }
+            if (Array.isArray(s.customSpecialDays)) { settings.customSpecialDays = sanitizeSpecialDays(s.customSpecialDays); changed = true; }
+            if (changed) { saveSettings(); syncSoundUi(); syncWheelSettingsUi(); }
             if (s.theme === 'light' || s.theme === 'dark') applyTheme(s.theme);
           }
           if (data.wheel && typeof data.wheel === 'object') {
@@ -2879,8 +3274,14 @@
         } else if (!wheelState.initialized) {
           syncMilestones(rows, { silent: true });
         }
+        var festive = checkHolidayAndSpecialGrants(new Date());
         render();
         syncWheelUi();
+        if (festive.length > 0) {
+          setTimeout(function(){
+            toast('🎉 ' + festive[0].label + '，获赠抽奖券 +' + festive.length + '！', 3400);
+          }, 600);
+        }
       });
   }
 
